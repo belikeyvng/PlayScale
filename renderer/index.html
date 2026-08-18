@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlayScale</title>
+
+    <meta name="description"
+        content="Playscale is a desktop application powered by Real-ESRGAN for AI image upscaling.">
+
+    <link rel="stylesheet" href="./styles/engine.css">
+
+    <!-- <link id="themeStylesheet" rel="stylesheet" href="./styles/themes/cyber.css"> -->
+
+    <link rel="stylesheet" href="./styles/themes/cyber.css" id="cyberTheme">
+    <link rel="stylesheet" href="./styles/themes/glass.css" id="glassTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/neon.css" id="neonTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/aura.css" id="auraTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/aqua.css" id="aquaTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/reaktor.css" id="reaktorTheme" disabled>
+        <link rel="stylesheet" href="./styles/themes/nothing.css" id="nothingTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/frost.css" id="frostTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/forest.css" id="forestTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/paper.css" id="paperTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/terminal.css" id="terminalTheme" disabled>
+    <link rel="stylesheet" href="./styles/themes/void.css" id="voidTheme" disabled>
+
+</head>
+
+<div id="toast" class="toast">
+
+    <div class="toastIcon">✔</div>
+
+    <div>
+
+        <div id="toastTitle">Success</div>
+
+        <div id="toastMessage">Image saved.</div>
+
+    </div>
+
+</div>
+
+<body>
+
+    <!-- Background -->
+
+    <div class="backgroundGlow glowOne"></div>
+    <div class="backgroundGlow glowTwo"></div>
+    <div class="backgroundGlow glowThree"></div>
+
+    <div class="app">
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="panel glass headerGlass">
+
+            <div class="headerGlow"></div>
+
+            <button id="themeToggle" class="themeToggle glass">
+
+                <span id="themeIcon">🌙</span>
+
+                <span id="themeName">Cyber</span>
+
+            </button>
+
+            <div class="headerContent stack">
+
+                <div class=" center">
+                    <img class="logoImage" src="../assets/rounded-image.png" width="70" height="70"
+                        alt="PressPlaii Logo">
+                </div>
+
+                <div>
+
+                    <h1 class="logo glitch title" data-text="Playscale">
+
+                        PlayScale
+
+                    </h1>
+
+                    <p class="textSecondary" id="dropSubtitle">
+
+                        Real-ESRGAN Desktop Interface
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main>
+
+            <!-- ================= PREVIEWS ================= -->
+
+            <section class="previewSection">
+
+                <!-- Original -->
+
+                <div class="panel card previewCard glass">
+
+                    <div class="panelHeader cardHeader">
+
+                        <h3 class="cardTitle">
+
+                            Original
+
+                        </h3>
+
+                    </div>
+
+                    <div class="panelBody">
+
+                        <div class="previewFrame">
+
+                            <img id="originalPreview" alt="Original Preview">
+
+                            <div class="placeholder" id="originalPlaceholder">
+
+                                <div class="icon">
+
+                                    🖼
+
+                                </div>
+
+                                <p>
+
+                                    No image selected
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Output -->
+
+                <div class="panel card previewCard glass">
+
+                    <div class="panelHeader cardHeader">
+
+                        <h3 class="cardTitle">
+
+                            Upscaled
+
+                        </h3>
+
+                    </div>
+
+                    <div class="panelBody">
+
+                        <div class="previewFrame">
+
+                            <img id="outputPreview" alt="Upscaled Preview">
+
+                            <div class="placeholder" id="outputPlaceholder">
+
+                                <div class="icon">
+
+                                    ✨
+
+                                </div>
+
+                                <p>
+
+                                    Your AI enhanced image will appear here
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= DROPZONE ================= -->
+
+            <section id="dropZone" class="panel glass section">
+
+                <h2 class="sectionTitle" id="dropTitle">
+
+                    Drag & Drop Image
+
+                </h2>
+
+                <p class="textSecondary">
+
+                    or browse from your computer
+
+                </p>
+
+                <button class="button primaryButton" id="browseBtn">
+
+                    Browse Image
+
+                </button>
+
+            </section>
+
+            <!-- ================= CONTROLS ================= -->
+
+            <section class="panel glass controls">
+
+                <div class="leftControls stackSmall">
+
+                    <label class="label" for="model">
+
+                        AI MODEL
+
+                    </label>
+
+                    <select class="input" id="model">
+
+                        = <option>realesrgan-x4plus</option>
+
+                        <option>realesrgan-x4plus-anime</option>
+
+                        <option>realesr-animevideov3</option>
+
+                    </select>
+
+                </div>
+
+                <div class="rightControls gapSm">
+
+                    <button class="button secondaryButton" id="saveBtn" disabled>
+
+                        SAVE
+
+                    </button>
+
+                    <button class="button primaryButton" id="upscaleBtn">
+
+                        ⚡ UPSCALE
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- ================= PROGRESS ================= -->
+
+            <section class="panel glass progressSection">
+
+                <div class="progressHeader">
+
+                    <span class="label">
+
+                        Progress
+
+                    </span>
+
+                    <span class="statusText" id="progressText">
+
+                        Waiting...
+
+                    </span>
+
+                </div>
+
+                <div class="progressBar">
+
+                    <div id="progressFill"></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="panel glass">
+
+            <div>
+
+                Developed by
+
+                <strong>
+
+                    Jesse Emmanuel
+
+                </strong>
+
+            </div>
+
+            <div>
+
+                Powered by
+
+                <strong>
+
+                    Real-ESRGAN
+
+                </strong>
+
+                •
+
+                Created by
+
+                <strong>
+
+                    xinntao
+
+                </strong>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="void-unlock.js"></script>
+
+</body>
+
+</html>

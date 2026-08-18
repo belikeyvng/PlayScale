@@ -1,0 +1,878 @@
+/* ==========================================================
+   PRESSPLAII UI ENGINE
+   Base.css
+   Structural layout only.
+   No theme-specific styling.
+========================================================== */
+
+/* ==========================
+   DESIGN TOKENS
+========================== */
+
+:root{
+
+    /* Radius */
+
+    --radius-xs:8px;
+    --radius-sm:12px;
+    --radius-md:18px;
+    --radius-lg:24px;
+    --radius-xl:999px;
+
+    /* Spacing */
+
+    --space-xs:8px;
+    --space-sm:12px;
+    --space-md:18px;
+    --space-lg:30px;
+    --space-xl:40px;
+
+    /* Sizes */
+
+    --preview-height:300px;
+    --container-width:1200px;
+
+    /* Motion */
+
+    --transition-fast:.2s ease;
+    --transition-normal:.4s ease;
+    --transition-slow:.7s ease;
+
+}
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+}
+
+/* ==========================
+   LAYOUT
+========================== */
+
+.pointer{
+
+    cursor:pointer;
+
+}
+
+.noSelect{
+
+    user-select:none;
+
+}
+
+.relative{
+
+    position:relative;
+
+}
+
+.absolute{
+
+    position:absolute;
+
+}
+
+.round{
+
+    border-radius:50%;
+
+}
+
+.container{
+
+    width:min(var(--container-width),95vw);
+
+    margin-inline:auto;
+
+}
+
+.app{
+
+    width:100%;
+
+}
+
+.previewSection{
+
+    display:flex;
+
+    gap:var(--space-lg);
+
+    margin-bottom:var(--space-lg);
+
+}
+
+.controls{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-end;
+
+    gap:var(--space-lg);
+
+    margin-bottom:var(--space-lg);
+
+}
+
+.leftControls{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-xs);
+
+}
+
+.rightControls{
+
+    display:flex;
+
+    align-items:flex-end;
+
+}
+
+.progressSection{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-sm);
+
+}
+
+.progressHeader{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:var(--space-xl);
+
+    font-size:.85rem;
+
+}
+
+/* ==========================
+   PANELS
+========================== */
+
+.panel{
+
+    border-radius:var(--radius-md);
+
+    padding:var(--space-md);
+
+}
+
+.card{
+
+    border-radius:var(--radius-md);
+
+    overflow:hidden;
+
+}
+
+.previewCard{
+
+    flex:1;
+
+    border-radius:var(--radius-md);
+
+    overflow:hidden;
+
+}
+
+.previewFrame{
+
+    width:100%;
+
+}
+
+.previewFrame{
+
+    position:relative;
+
+}
+
+.previewFrame img{
+
+    width:100%;
+
+    height:var(--preview-height);
+
+    object-fit:contain;
+
+    display:none;
+
+}
+
+/* ==========================
+   PLACEHOLDER
+========================== */
+
+.placeholder{
+
+    width:100%;
+
+    height:var(--preview-height);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.placeholder .icon{
+
+    font-size:48px;
+
+}
+
+.placeholder p{
+
+    font-size:14px;
+
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.button,
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+    transition:
+
+        transform var(--transition-fast),
+
+        background var(--transition-fast),
+
+        box-shadow var(--transition-fast);
+
+}
+
+/* ==========================
+   INPUTS
+========================== */
+
+.input,
+input,
+select{
+
+    width:100%;
+
+    transition:var(--transition-fast);
+
+}
+
+/* ==========================
+   PROGRESS
+========================== */
+
+.progressBar{
+
+    height:10px;
+
+    overflow:hidden;
+
+    border-radius:var(--radius-xl);
+
+}
+
+#progressFill{
+
+    width:0%;
+
+    height:100%;
+
+    transition:width .2s linear;
+
+}
+
+/* ==========================
+   TYPOGRAPHY
+========================== */
+
+.title{
+
+    user-select:none;
+
+}
+
+.sectionTitle{
+
+    font-size:1.5rem;
+
+}
+
+.cardTitle{
+
+    font-size:1rem;
+
+}
+
+.label{
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    font-size:.85rem;
+
+}
+
+/* ==========================================================
+   PRESSPLAII UI ENGINE
+   BASE.CSS (PART 2)
+========================================================== */
+
+
+/* ==========================
+   FLEX UTILITIES
+========================== */
+
+.flex{
+
+    display:flex;
+
+}
+
+.column{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.row{
+
+    display:flex;
+
+    flex-direction:row;
+
+}
+
+.center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.end{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+}
+
+.wrap{
+
+    flex-wrap:wrap;
+
+}
+
+
+/* ==========================
+   GAP UTILITIES
+========================== */
+
+.gapXs{
+
+    gap:var(--space-xs);
+
+}
+
+.gapSm{
+
+    gap:var(--space-sm);
+
+}
+
+.gapMd{
+
+    gap:var(--space-md);
+
+}
+
+.gapLg{
+
+    gap:var(--space-lg);
+
+}
+
+.gapXl{
+
+    gap:var(--space-xl);
+
+}
+
+
+/* ==========================
+   STACKS
+========================== */
+
+.stack{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-md);
+
+}
+
+.stackSmall{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-xs);
+
+}
+
+.stackLarge{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-lg);
+
+}
+
+
+/* ==========================
+   SIZING
+========================== */
+
+.w100{
+
+    width:100%;
+
+}
+
+.h100{
+
+    height:100%;
+
+}
+
+.fill{
+
+    width:100%;
+
+    height:100%;
+
+}
+
+
+/* ==========================
+   VISIBILITY
+========================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.invisible{
+
+    visibility:hidden;
+
+}
+
+.visible{
+
+    visibility:visible;
+
+}
+
+.show{
+
+    display:block;
+
+}
+
+
+/* ==========================
+   IMAGE HELPERS
+========================== */
+
+.imgContain{
+
+    object-fit:contain;
+
+}
+
+.imgCover{
+
+    object-fit:cover;
+
+}
+
+
+/* ==========================
+   ANIMATION HELPERS
+========================== */
+
+.fade{
+
+    transition:opacity var(--transition-normal);
+
+}
+
+.scale{
+
+    transition:transform var(--transition-fast);
+
+}
+
+.rotate{
+
+    transition:transform var(--transition-normal);
+
+}
+
+.blur{
+
+    transition:filter var(--transition-normal);
+
+}
+
+.hoverLift:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.hoverScale:hover{
+
+    transform:scale(1.02);
+
+}
+
+.hoverShrink:hover{
+
+    transform:scale(.98);
+
+}
+
+
+/* ==========================
+   SCROLLBAR BASE
+========================== */
+
+*{
+
+    scrollbar-width:thin;
+
+}
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    border-radius:999px;
+
+    border:2px solid transparent;
+
+    background-clip:padding-box;
+
+}
+
+::-webkit-scrollbar-corner{
+
+    background:transparent;
+
+}
+
+
+/* ==========================
+   USER SELECTION
+========================== */
+
+::selection{
+
+    color:inherit;
+
+}
+
+
+/* ==========================
+   FOCUS
+========================== */
+
+:focus-visible{
+
+    outline-offset:3px;
+
+}
+
+
+/* ==========================
+   GLASS PLACEHOLDER
+========================== */
+
+/*
+Themes can redefine this.
+
+Cyber:
+background
+border
+shadow
+
+Glass:
+backdrop-filter
+refraction
+
+Aura:
+soft glow
+
+etc.
+*/
+
+.glass{
+
+}
+
+
+/* ==========================
+   GLOW PLACEHOLDER
+========================== */
+
+.glow{
+
+}
+
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width:1100px){
+
+    .previewSection{
+
+        flex-direction:column;
+
+    }
+
+    .controls{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+    }
+
+    .rightControls{
+
+        width:100%;
+
+    }
+
+    .rightControls button{
+
+        width:100%;
+
+    }
+
+}
+
+@media (max-width:700px){
+
+    footer{
+
+        flex-direction:column;
+
+        gap:var(--space-md);
+
+        text-align:center;
+
+    }
+
+}
+.themeToggle{
+
+    position:absolute;
+
+    top:20px;
+
+    right:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+}
+/*TOAST NOTIFICATION*/
+
+.toast{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:16px 22px;
+
+    border-radius:var(--radius-md);
+
+    transform:translateY(30px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+
+        opacity .3s,
+
+        transform .3s;
+
+    z-index:9999;
+
+}
+
+.toast.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.toastIcon{
+
+    font-size:22px;
+
+}
+
+/* ==========================
+   THEME TRANSITION
+========================== */
+
+html.theme-changing {
+
+    pointer-events: none;
+
+}
+
+.app {
+
+    transition:
+        opacity .22s ease,
+        transform .22s ease,
+        filter .22s ease;
+
+}
+
+html.theme-changing .app {
+
+    opacity: 0;
+
+    transform: scale(.985);
+
+    filter: blur(8px);
+
+}
+
+/* ==========================
+   END
+========================== */

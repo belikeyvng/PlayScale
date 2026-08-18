@@ -1,0 +1,1072 @@
+/* ===========================
+   IMPORTS
+=========================== */
+
+@import url('../fonts/fonts.css');
+
+/* ===========================
+   FROST THEME VARIABLES
+   (crystalline, faceted, cold —
+   light refracting through cut ice,
+   not blurring through glass)
+=========================== */
+
+:root {
+
+    --bg: #050912;
+    --bg-secondary: #081119;
+
+    --surface: rgba(200, 232, 255, .03);
+    --surface-light: rgba(200, 232, 255, .07);
+
+    --text: #eaf6ff;
+    --text-muted: #7b93a8;
+
+    --primary: #bfe9ff;
+    --primary-light: #eaf8ff;
+    --accent: #6fd3ff;
+    --violet-ice: #b9c8ff;
+
+    --border: rgba(191, 233, 255, .16);
+    --border-strong: rgba(234, 248, 255, .4);
+
+    --shadow:
+        0 24px 60px rgba(0, 4, 12, .6),
+        inset 0 1px 0 rgba(255, 255, 255, .05);
+
+    --shadow-sm: 0 10px 26px rgba(0, 4, 12, .5);
+
+    --glow:
+        0 0 0 1px rgba(191, 233, 255, .25),
+        0 0 24px rgba(111, 211, 255, .22);
+
+    /* fast and precise, like a surface snapping into place, not melting into it */
+    --transition: .22s cubic-bezier(.2, .9, .3, 1.1);
+
+    /* cut corners instead of round ones — the whole visual identity */
+    --facet-sm: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    --facet-md: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    --facet-lg: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 999px;
+
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 30px;
+    --space-xl: 40px;
+
+    --preview-height: 300px;
+
+    --surface-glass: rgba(8, 14, 22, .55);
+
+    --button-glow: 0 0 20px rgba(111, 211, 255, .35);
+    --button-padding: 14px 28px;
+
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "IBM Plex Sans", sans-serif;
+
+}
+
+body {
+
+    font-family: var(--font-body);
+
+    background: var(--bg);
+
+    color: var(--text);
+
+}
+
+/* ===========================
+   BACKGROUND — CRACKED ICE FIELD
+=========================== */
+
+body {
+
+    background:
+        radial-gradient(ellipse 70% 45% at 50% -5%, rgba(111, 211, 255, .1), transparent 60%),
+        linear-gradient(var(--bg), var(--bg-secondary));
+
+}
+
+.backgroundGlow {
+
+    position: fixed;
+
+    filter: blur(90px);
+
+    opacity: .4;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    animation: driftSlow 30s ease-in-out infinite;
+
+}
+
+.glowOne {
+
+    top: -12%;
+
+    left: -10%;
+
+    width: 50vw;
+
+    height: 50vw;
+
+    max-width: 680px;
+
+    max-height: 680px;
+
+    background: radial-gradient(circle, var(--primary), transparent 70%);
+
+    animation-delay: 0s;
+
+}
+
+.glowTwo {
+
+    bottom: -16%;
+
+    right: -10%;
+
+    width: 44vw;
+
+    height: 44vw;
+
+    max-width: 620px;
+
+    max-height: 620px;
+
+    background: radial-gradient(circle, var(--accent), transparent 70%);
+
+    animation-delay: -10s;
+
+}
+
+.glowThree {
+
+    top: 34%;
+
+    right: 18%;
+
+    width: 28vw;
+
+    height: 28vw;
+
+    max-width: 400px;
+
+    max-height: 400px;
+
+    opacity: .3;
+
+    background: radial-gradient(circle, var(--violet-ice), transparent 70%);
+
+    animation-delay: -20s;
+
+}
+
+@keyframes driftSlow {
+
+    0%, 100% {
+
+        transform: translate(0, 0);
+
+    }
+
+    50% {
+
+        transform: translate(3%, 4%);
+
+    }
+
+}
+
+/* faint hairline crack pattern etched across the whole page */
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(115deg, transparent 48%, rgba(191, 233, 255, .025) 49%, rgba(191, 233, 255, .025) 50%, transparent 51%),
+        linear-gradient(35deg, transparent 60%, rgba(191, 233, 255, .02) 61%, rgba(191, 233, 255, .02) 62%, transparent 63%);
+
+    background-size: 340px 340px, 260px 260px;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .backgroundGlow {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   APP
+=========================== */
+
+.app {
+
+    width: min(1200px, 95vw);
+
+    margin: 40px auto;
+
+    padding: 35px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--surface-glass);
+
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+
+    backdrop-filter: blur(18px) saturate(120%);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+}
+
+/* ===========================
+   GLASS — cut-ice panel
+=========================== */
+
+.glass {
+
+    position: relative;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+    animation: frostIn .5s cubic-bezier(.2, .9, .3, 1.1) both;
+
+}
+
+@keyframes frostIn {
+
+    0% {
+
+        opacity: 0;
+
+        transform: scale(.97) translateY(6px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: scale(1) translateY(0);
+
+    }
+
+}
+
+/* thin bright rim on the top-left edge, like light catching a cut facet */
+.glass::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 40%;
+
+    height: 1px;
+
+    background: linear-gradient(90deg, var(--border-strong), transparent);
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .glass {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.headerGlass {
+
+    position: relative;
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+    padding: 40px var(--space-lg);
+
+}
+
+.headerGlow {
+
+    position: absolute;
+
+    top: -30%;
+
+    left: 50%;
+
+    width: 300px;
+
+    height: 300px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(circle, rgba(111, 211, 255, .28), transparent 70%);
+
+    filter: blur(50px);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.logoImage {
+
+    clip-path: var(--facet-sm);
+
+    padding: 5px;
+
+    background: linear-gradient(160deg, var(--primary-light), var(--accent));
+
+    box-shadow: var(--glow);
+
+    filter: hue-rotate(-71deg) saturate(1.05) brightness(1.05);
+
+}
+
+.logo {
+
+    position: relative;
+
+    display: inline-block;
+
+    font-family: var(--font-display);
+
+    font-weight: 700;
+
+    font-size: clamp(40px, 6vw, 62px);
+
+    letter-spacing: 2px;
+
+    padding: 12px 34px;
+
+    clip-path: var(--facet-lg);
+
+    background: linear-gradient(180deg, rgba(191, 233, 255, .08), transparent);
+
+    border: 1px solid var(--border);
+
+    color: var(--primary-light);
+
+    text-shadow: 0 0 18px rgba(111, 211, 255, .5);
+
+    overflow: hidden;
+
+}
+
+/* a sharp streak of light passing once across the wordmark, like a glint off a facet */
+.logo::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -40%;
+
+    width: 25%;
+
+    height: 100%;
+
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent);
+
+    transform: skewX(-20deg);
+
+    animation: glint 4.5s ease-in-out infinite;
+
+}
+
+@keyframes glint {
+
+    0%, 60%, 100% {
+
+        left: -40%;
+
+    }
+
+    30% {
+
+        left: 130%;
+
+    }
+
+}
+
+.glitch::before,
+.glitch::after {
+
+    content: none;
+
+}
+
+.textSecondary {
+
+    margin-top: 10px;
+
+    color: var(--text-muted);
+
+    letter-spacing: .5px;
+
+}
+
+.themeToggle {
+
+    background: rgba(8, 14, 22, .6);
+
+    border: 1px solid var(--border);
+
+    color: var(--primary-light);
+
+    -webkit-backdrop-filter: blur(16px);
+
+    backdrop-filter: blur(16px);
+
+    transition: transform var(--transition), box-shadow var(--transition);
+
+}
+
+.themeToggle:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--glow);
+
+}
+
+.themeName::after {
+
+    content: "Frost";
+
+}
+
+/* ===========================
+   PREVIEW CARDS
+=========================== */
+
+.previewCard {
+
+    clip-path: var(--facet-md);
+
+    transition: transform var(--transition), box-shadow var(--transition);
+
+}
+
+.previewCard:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-sm), var(--glow);
+
+}
+
+.panelHeader,
+.cardHeader {
+
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.cardTitle {
+
+    font-family: var(--font-display);
+
+    font-weight: 500;
+
+    letter-spacing: .5px;
+
+    color: var(--accent);
+
+}
+
+.panelBody {
+
+    padding: var(--space-md);
+
+}
+
+.previewFrame img {
+
+    border-radius: var(--radius-sm);
+
+    border: 1px solid var(--border);
+
+    background: var(--bg);
+
+}
+
+/* ===========================
+   PLACEHOLDER
+=========================== */
+
+.placeholder {
+
+    color: var(--text-muted);
+
+}
+
+.placeholder .icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+
+    clip-path: var(--facet-sm);
+
+    background: var(--surface-light);
+
+    border: 1px solid var(--border);
+
+}
+
+.placeholder p {
+
+    font-weight: 500;
+
+}
+
+/* ===========================
+   DROPZONE — FROSTBITE
+=========================== */
+
+#dropZone {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1.5px dashed var(--border-strong);
+
+    border-radius: var(--radius-md);
+
+    padding: var(--space-xl);
+
+    text-align: center;
+
+    margin-bottom: var(--space-lg);
+
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+
+}
+
+#dropZone:hover {
+
+    border-color: var(--accent);
+
+    box-shadow: var(--glow);
+
+}
+
+.sectionTitle {
+
+    font-family: var(--font-display);
+
+    font-weight: 500;
+
+    color: var(--primary-light);
+
+}
+
+#dropZone.dragging {
+
+    border-color: var(--accent);
+
+    border-style: solid;
+
+    transform: scale(1.006);
+
+    box-shadow: var(--glow), 0 0 40px rgba(111, 211, 255, .25);
+
+}
+
+#dropZone.dragging .sectionTitle {
+
+    color: var(--accent);
+
+}
+
+#dropZone.dragging p {
+
+    color: var(--text);
+
+}
+
+/* a hairline crack that snaps across the box the instant a drag starts */
+#dropZone::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    width: 0;
+
+    height: 1px;
+
+    background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+
+    transform: translate(-50%, -50%) rotate(-8deg);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+#dropZone.dragging::after {
+
+    animation: crack .6s ease-out;
+
+}
+
+@keyframes crack {
+
+    0% {
+
+        width: 0;
+
+        opacity: 0;
+
+    }
+
+    35% {
+
+        width: 70%;
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        width: 70%;
+
+        opacity: 0;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dropZone.dragging::after {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   BUTTONS — CUT-CRYSTAL
+=========================== */
+
+button,
+.button {
+
+    color: var(--bg);
+
+    font-family: var(--font-display);
+
+    font-weight: 600;
+
+    letter-spacing: .3px;
+
+    clip-path: var(--facet-sm);
+
+    padding: var(--button-padding);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.primaryButton {
+
+    background: linear-gradient(160deg, var(--primary-light), var(--accent));
+
+    box-shadow: var(--button-glow);
+
+}
+
+.primaryButton::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -60%;
+
+    width: 35%;
+
+    height: 100%;
+
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+
+    transform: skewX(-20deg);
+
+    animation: glint 5s ease-in-out infinite;
+
+}
+
+.primaryButton:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 0 30px rgba(111, 211, 255, .55);
+
+}
+
+.primaryButton:active {
+
+    transform: translateY(0) scale(.97);
+
+}
+
+.secondaryButton {
+
+    background: var(--surface-light);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    backdrop-filter: blur(14px);
+
+}
+
+.secondaryButton:hover {
+
+    transform: translateY(-2px);
+
+    background: rgba(200, 232, 255, .1);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.secondaryButton:disabled {
+
+    opacity: .35;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .logo::after,
+    .primaryButton::before {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   CONTROLS
+=========================== */
+
+.label {
+
+    font-weight: 600;
+
+    letter-spacing: .8px;
+
+    color: var(--text-muted);
+
+}
+
+select,
+input,
+.input {
+
+    background: var(--surface-light);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-sm);
+
+    padding: 12px 16px;
+
+    -webkit-backdrop-filter: blur(12px);
+
+    backdrop-filter: blur(12px);
+
+    font-family: var(--font-body);
+
+}
+
+select:focus,
+input:focus {
+
+    outline: none;
+
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 3px rgba(111, 211, 255, .18);
+
+}
+
+/* ===========================
+   PROGRESS — ICE FILL
+=========================== */
+
+.progressBar {
+
+    background: var(--surface-light);
+
+    border: 1px solid var(--border);
+
+    overflow: hidden;
+
+}
+
+#progressFill {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--violet-ice));
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4);
+
+    transition: width .25s;
+
+}
+
+#progressText {
+
+    margin-top: 12px;
+
+    color: var(--text-muted);
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+* {
+
+    scrollbar-width: thin;
+
+    scrollbar-color: rgba(111, 211, 255, .45) transparent;
+
+}
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: linear-gradient(180deg, var(--primary-light), var(--accent));
+
+    border-radius: 999px;
+
+    border: 2px solid transparent;
+
+    background-clip: padding-box;
+
+}
+
+::-webkit-scrollbar-corner {
+
+    background: transparent;
+
+}
+
+/* ===========================
+   FOCUS / SELECTION
+=========================== */
+
+::selection {
+
+    background: var(--accent);
+
+    color: var(--bg);
+
+}
+
+:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+
+    color: var(--text-muted);
+
+}
+
+footer strong {
+
+    color: var(--primary-light);
+
+    font-weight: 600;
+
+}
+
+/* ===========================
+   TOAST
+=========================== */
+
+.toast {
+
+    background: rgba(8, 14, 22, .82);
+
+    border: 1px solid var(--border);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow: var(--shadow), var(--glow);
+
+    clip-path: var(--facet-md);
+
+}
+
+.toastIcon {
+
+    width: 32px;
+
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    clip-path: var(--facet-sm);
+
+    background: linear-gradient(160deg, var(--primary-light), var(--accent));
+
+    color: var(--bg);
+
+    font-weight: 700;
+
+}
+
+#toastTitle {
+
+    font-weight: 600;
+
+    color: var(--text);
+
+}
+
+#toastMessage {
+
+    color: var(--text-muted);
+
+    font-size: .9rem;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1100px) {
+
+    .app {
+
+        width: 95vw;
+
+    }
+
+    .logo {
+
+        font-size: 34px;
+
+    }
+}

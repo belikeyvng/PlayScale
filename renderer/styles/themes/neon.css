@@ -1,0 +1,927 @@
+/* ===========================
+   IMPORTS
+=========================== */
+
+@import url('../fonts/fonts.css');
+
+/* ===========================
+   NEON ARCADE THEME VARIABLES
+=========================== */
+
+:root {
+
+    --bg: #050507;
+    --bg-secondary: #0a0710;
+
+    --surface: rgba(255, 255, 255, .02);
+    --surface-light: rgba(255, 255, 255, .05);
+
+    --text: #f2f2f5;
+    --text-muted: #8b8a9a;
+
+    /* classic tube-sign trio: magenta / cyan / yellow, on black */
+    --primary: #ff2e92;
+    --primary-light: #ff7fc0;
+    --accent: #00fff0;
+    --yellow: #ffe600;
+    --green: #39ff14;
+
+    --border: rgba(255, 46, 146, .35);
+    --border-cyan: rgba(0, 255, 240, .35);
+
+    --shadow:
+        0 0 0 1px rgba(255, 255, 255, .03) inset,
+        0 20px 60px rgba(0, 0, 0, .6);
+
+    /* tube glow — this is the whole game: thin border + layered outer glow */
+    --glow:
+        0 0 4px var(--primary),
+        0 0 14px var(--primary),
+        0 0 34px rgba(255, 46, 146, .55);
+
+    --glow-cyan:
+        0 0 4px var(--accent),
+        0 0 14px var(--accent),
+        0 0 34px rgba(0, 255, 240, .5);
+
+    --transition: .2s ease;
+
+    /* Layout — tube bends are round, never sharp */
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 999px;
+
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 30px;
+    --space-xl: 40px;
+
+    --preview-height: 300px;
+
+    --surface-glass: rgba(10, 6, 14, .55);
+
+    --button-glow: 0 0 4px var(--accent), 0 0 18px rgba(0, 255, 240, .5);
+    --button-padding: 14px 26px;
+
+    --font-display: "Monoton", cursive;
+    --font-ui: "Press Start 2P", monospace;
+    --font-body: "VT323", monospace;
+
+}
+
+body {
+
+    font-family: var(--font-body);
+    font-size: 18px;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+}
+
+/* ===========================
+   BACKGROUND — DARK ALLEY + SCANLINES
+=========================== */
+
+.backgroundGlow {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255, 46, 146, .16), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 255, 240, .12), transparent 40%),
+        linear-gradient(var(--bg), var(--bg-secondary));
+
+    z-index: -2;
+
+}
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, .025) 0px,
+        rgba(255, 255, 255, .025) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    mix-blend-mode: overlay;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+}
+
+@media (max-width: 700px) {
+
+    body::before {
+
+        display: none;
+
+    }
+
+}
+
+/* ===========================
+   APP
+=========================== */
+
+.app {
+
+    width: 1200px;
+
+    max-width: 95vw;
+
+    margin: 40px auto;
+
+    padding: 35px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--surface-glass);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+}
+
+/* ===========================
+   GLASS — hollow tube panel
+   (fallback for anything still
+   using .glass generically)
+=========================== */
+
+.glass {
+
+    background: rgba(10, 8, 16, .5);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+}
+
+/* ===========================
+   HEADER / SIGN
+=========================== */
+
+.headerGlass {
+
+    position: relative;
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+.headerGlow {
+
+    position: absolute;
+
+    top: -20%;
+
+    left: 50%;
+
+    width: 320px;
+
+    height: 200px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(ellipse, rgba(255, 46, 146, .35), transparent 70%);
+
+    filter: blur(40px);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.logoImage {
+
+    border-radius: 22%;
+
+    padding: 4px;
+
+    border: 2px solid var(--accent);
+
+    box-shadow: var(--glow-cyan);
+
+    filter: hue-rotate(60deg) saturate(1.15);
+
+}
+
+.logo {
+
+    font-family: var(--font-display);
+
+    font-size: 46px;
+
+    letter-spacing: 6px;
+
+    font-weight: 400;
+
+    color: #fff;
+
+    text-shadow: var(--glow);
+
+    animation: signFlicker 6s linear infinite;
+
+}
+
+/* neon signs never light evenly on power-up — a few stutters, then it holds */
+@keyframes signFlicker {
+
+    0%, 3%, 6%, 100% {
+
+        opacity: 1;
+
+        text-shadow: var(--glow);
+
+    }
+
+    1% {
+
+        opacity: .3;
+
+        text-shadow: none;
+
+    }
+
+    4% {
+
+        opacity: .55;
+
+        text-shadow: 0 0 4px var(--primary);
+
+    }
+
+    7% {
+
+        opacity: .85;
+
+    }
+
+}
+
+/* retire the old skew-glitch — a tube sign doesn't skew, it just cuts out */
+.glitch::before,
+.glitch::after {
+
+    content: none;
+
+}
+
+.textSecondary {
+
+    margin-top: 10px;
+
+    color: var(--text-muted);
+
+    font-size: 1.1rem;
+
+    letter-spacing: 1px;
+
+}
+
+.themeToggle {
+
+    background: rgba(10, 8, 16, .7);
+
+    border: 1px solid var(--border-cyan);
+
+    color: var(--accent);
+
+    font-family: var(--font-ui);
+
+    font-size: .6rem;
+
+    text-shadow: 0 0 6px var(--accent);
+
+    box-shadow: 0 0 10px rgba(0, 255, 240, .25);
+
+    transition: var(--transition);
+
+}
+
+.themeToggle:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--glow-cyan);
+
+}
+
+.themeName::after {
+
+    content: "Arcade";
+
+}
+
+/* ===========================
+   PREVIEW CARDS
+=========================== */
+
+.previewCard {
+
+    background: rgba(10, 8, 16, .55);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    transition: var(--transition);
+
+}
+
+.previewCard:hover {
+
+    box-shadow: var(--glow);
+
+}
+
+.panelHeader,
+.cardHeader {
+
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.cardTitle {
+
+    font-family: var(--font-ui);
+
+    font-size: .7rem;
+
+    letter-spacing: 1px;
+
+    color: var(--accent);
+
+    text-shadow: 0 0 6px rgba(0, 255, 240, .6);
+
+}
+
+.panelBody {
+
+    padding: var(--space-md);
+
+}
+
+.previewFrame img {
+
+    border-radius: var(--radius-sm);
+
+    border: 1px solid var(--border);
+
+    background: var(--bg);
+
+}
+
+/* ===========================
+   PLACEHOLDER
+=========================== */
+
+.placeholder {
+
+    color: var(--text-muted);
+
+}
+
+.placeholder .icon {
+
+    width: 60px;
+
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 26px;
+
+    border-radius: 50%;
+
+    border: 1px dashed var(--border);
+
+}
+
+.placeholder p {
+
+    font-size: 1.05rem;
+
+}
+
+/* ===========================
+   DROPZONE — TUBE OUTLINE
+=========================== */
+
+#dropZone {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 2px dashed var(--primary);
+
+    border-radius: var(--radius-md);
+
+    padding: var(--space-xl);
+
+    text-align: center;
+
+    margin-bottom: var(--space-lg);
+
+    box-shadow: inset 0 0 20px rgba(255, 46, 146, .08);
+
+    transition: var(--transition);
+
+}
+
+#dropZone:hover {
+
+    box-shadow: var(--glow);
+
+}
+
+#dropZone::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -100%;
+
+    top: 0;
+
+    width: 60%;
+
+    height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 240, .18), transparent);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+#dropZone.dragging {
+
+    border-color: var(--accent);
+
+    border-style: solid;
+
+    transform: scale(1.008);
+
+    box-shadow: var(--glow-cyan);
+
+    animation: tubeBuzz .15s steps(2) infinite;
+
+}
+
+#dropZone.dragging::after {
+
+    opacity: 1;
+
+    animation: scan .9s linear infinite;
+
+}
+
+@keyframes scan {
+
+    from {
+
+        left: -60%;
+
+    }
+
+    to {
+
+        left: 120%;
+
+    }
+
+}
+
+/* a faint buzz jitter — like a tube under load */
+@keyframes tubeBuzz {
+
+    0%, 100% {
+
+        filter: brightness(1);
+
+    }
+
+    50% {
+
+        filter: brightness(1.06);
+
+    }
+
+}
+
+#dropZone.dragging .sectionTitle {
+
+    color: var(--accent);
+
+    text-shadow: 0 0 8px var(--accent);
+
+}
+
+#dropZone.dragging p {
+
+    color: var(--text);
+
+}
+
+.sectionTitle {
+
+    font-family: var(--font-ui);
+
+    font-size: 1.1rem;
+
+    color: var(--primary-light);
+
+    text-shadow: 0 0 8px rgba(255, 46, 146, .5);
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dropZone.dragging {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   BUTTONS — HOLLOW TUBE
+=========================== */
+
+button,
+.button {
+
+    font-family: var(--font-ui);
+
+    font-size: .65rem;
+
+    letter-spacing: 1px;
+
+    padding: var(--button-padding);
+
+    border-radius: var(--radius-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+
+}
+
+.primaryButton {
+
+    background: transparent;
+
+    color: var(--accent);
+
+    border: 2px solid var(--accent);
+
+    box-shadow: var(--button-glow);
+
+    text-shadow: 0 0 6px var(--accent);
+
+}
+
+.primaryButton:hover {
+
+    transform: translateY(-2px);
+
+    background: rgba(0, 255, 240, .08);
+
+    box-shadow: var(--glow-cyan);
+
+}
+
+.primaryButton:active {
+
+    transform: translateY(0) scale(.97);
+
+}
+
+.secondaryButton {
+
+    background: transparent;
+
+    color: var(--primary-light);
+
+    border: 2px solid var(--primary);
+
+    box-shadow: 0 0 4px var(--primary), 0 0 14px rgba(255, 46, 146, .35);
+
+    text-shadow: 0 0 6px var(--primary);
+
+}
+
+.secondaryButton:hover {
+
+    transform: translateY(-2px);
+
+    background: rgba(255, 46, 146, .08);
+
+    box-shadow: var(--glow);
+
+}
+
+.secondaryButton:disabled {
+
+    opacity: .35;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+
+    text-shadow: none;
+
+}
+
+/* ===========================
+   CONTROLS
+=========================== */
+
+.label {
+
+    font-family: var(--font-ui);
+
+    font-size: .6rem;
+
+    letter-spacing: 1px;
+
+    color: var(--text-muted);
+
+}
+
+select,
+input,
+.input {
+
+    background: rgba(255, 255, 255, .03);
+
+    color: var(--text);
+
+    border: 1px solid var(--border-cyan);
+
+    border-radius: var(--radius-sm);
+
+    padding: 12px;
+
+    font-family: var(--font-body);
+
+    font-size: 1.1rem;
+
+}
+
+select:focus,
+input:focus {
+
+    outline: none;
+
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 3px rgba(0, 255, 240, .15);
+
+}
+
+/* ===========================
+   PROGRESS
+=========================== */
+
+.progressBar {
+
+    height: 10px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .04);
+
+    border: 1px solid var(--border);
+
+    overflow: hidden;
+
+}
+
+#progressFill {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+
+    box-shadow: 0 0 10px var(--primary), 0 0 10px var(--accent);
+
+    transition: width .25s;
+
+}
+
+#progressText {
+
+    margin-top: 12px;
+
+    font-size: 1.1rem;
+
+    color: var(--text-muted);
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+* {
+
+    scrollbar-width: thin;
+
+    scrollbar-color: var(--primary) transparent;
+
+}
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: linear-gradient(180deg, var(--accent), var(--primary));
+
+    border-radius: 999px;
+
+    border: 2px solid transparent;
+
+    background-clip: padding-box;
+
+    box-shadow: 0 0 8px rgba(255, 46, 146, .5);
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    box-shadow: 0 0 14px rgba(0, 255, 240, .6);
+
+}
+
+::-webkit-scrollbar-corner {
+
+    background: transparent;
+
+}
+
+/* ===========================
+   FOCUS / SELECTION
+=========================== */
+
+::selection {
+
+    background: var(--primary);
+
+    color: #fff;
+
+}
+
+:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 3px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+
+    color: var(--text-muted);
+
+    font-size: 1rem;
+
+}
+
+footer strong {
+
+    color: var(--accent);
+
+    text-shadow: 0 0 4px rgba(0, 255, 240, .5);
+
+}
+
+/* ===========================
+   TOAST
+=========================== */
+
+.toast {
+
+    background: rgba(8, 6, 12, .9);
+
+    border: 1px solid var(--accent);
+
+    box-shadow: var(--glow-cyan);
+
+    border-radius: var(--radius-md);
+
+}
+
+.toastIcon {
+
+    color: var(--green);
+
+    text-shadow: 0 0 8px var(--green);
+
+}
+
+#toastTitle {
+
+    font-family: var(--font-ui);
+
+    font-size: .65rem;
+
+    letter-spacing: .5px;
+
+    color: var(--text);
+
+    margin-bottom: 6px;
+
+}
+
+#toastMessage {
+
+    color: var(--text-muted);
+
+    font-size: 1rem;
+
+}
+
+/* ===========================
+   RESPONSIVE — from engine.css
+   (theme-specific overrides only)
+=========================== */
+
+@media (max-width: 1100px) {
+
+    .app {
+
+        width: 95vw;
+
+    }
+
+    .logo {
+
+        font-size: 34px;
+
+        letter-spacing: 4px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .logo {
+
+        animation: none;
+
+    }
+
+}

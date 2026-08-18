@@ -1,0 +1,602 @@
+/* ===========================
+   LIQUID GLASS THEME — GPU pass #2
+   Round 1 cut animation count. This round cuts what was actually still
+   heavy: .glass is reused on ~7 panels on screen at once, so its
+   backdrop-filter meant 7 simultaneous blur+saturate compositing passes
+   — that's the real integrated-GPU killer, not any single element.
+   Changes:
+   - backdrop-filter removed from .glass entirely. Only .toast still uses
+     it (one element, shown briefly, not worth flattening).
+   - .backgroundGlow no longer animates. A 32s infinite transform loop
+     on two 680px blurred, will-change'd layers held a persistent
+     compositor layer open for the whole session for a barely-visible
+     drift. Now static.
+   - Entrance animations (glassRise, dropletForm) no longer animate the
+     `filter` property. Animating blur forces a repaint of the blurred
+     region every frame; with 7 .glass panels entering in a stagger
+     that was 7 concurrent animated-blur repaints at load. Opacity +
+     transform only now — reads almost the same, costs a fraction.
+   - mix-blend-mode removed from the logo gloss highlight — blend modes
+     are expensive for the compositor independent of element size.
+   If it's still heavy: the next real lever is dropping backdrop-filter
+   from .toast too, or capping animation/backdrop-filter behind a
+   `prefers-reduced-motion`-style manual toggle.
+=========================== */
+
+@import url('../fonts/fonts.css');
+
+:root {
+    --bg: #040910;
+    --bg-secondary: #071527;
+    --surface: rgba(255, 255, 255, .045);
+    --surface-light: rgba(255, 255, 255, .1);
+    --text: #f6f9fc;
+    --text-muted: rgba(240, 246, 252, .6);
+    --text-dim: rgba(240, 246, 252, .32);
+    --primary: #1286c9;
+    --primary-light: #aee5fe;
+    --accent: #A6EEFF;
+    --mint: #63e6be;
+    --pink: #ff6482;
+    --gold: #ffc876;
+    --border: rgba(255, 255, 255, .12);
+    --border-strong: rgba(255, 255, 255, .26);
+    --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .015) 60%);
+    --glass-blur: 14px;
+    --glass-saturate: 140%;
+    --shadow: 0 24px 70px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -1px 0 rgba(255, 255, 255, .03);
+    --shadow-sm: 0 10px 30px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .22);
+    --glow: 0 0 18px rgba(92, 194, 255, .4), 0 0 46px rgba(166, 238, 255, .28);
+    --transition: .35s cubic-bezier(.22, 1, .36, 1);
+    --radius-sm: 16px;
+    --radius-md: 22px;
+    --radius-lg: 32px;
+    --preview-height: 300px;
+    --surface-glass: rgba(14, 26, 42, .3);
+    --button-glow: 0 12px 32px rgba(92, 194, 255, .38);
+    --button-padding: 15px 30px;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    background: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(110, 190, 255, .22), transparent 60%), radial-gradient(var(--bg-secondary), var(--bg));
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: .1px;
+}
+
+/* ===== Theme toggle — flat translucent, sits over a solid header ===== */
+
+.themeToggle {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    color: #222;
+    font-family: Inter, sans-serif;
+    font-size: .92rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, .72);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .75), inset 0 -1px 1px rgba(255, 255, 255, .18), 0 8px 30px rgba(0, 0, 0, .12);
+    transition: transform .25s, background .25s, box-shadow .25s;
+}
+
+.themeToggle::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .08));
+    pointer-events: none;
+}
+
+.themeToggle:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, .8);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, .8), 0 12px 35px rgba(0, 0, 0, .15);
+}
+
+.themeToggle:active { transform: scale(.97); }
+#themeIcon { font-size: 1rem; }
+#themeName { white-space: nowrap; }
+
+/* ===== Background mesh — static now. The 32s infinite drift held a
+   will-change compositor layer open on two large blurred blobs for the
+   entire session for a barely-perceptible wobble; not worth it. ===== */
+
+.backgroundGlow {
+    position: fixed;
+    width: 50vw;
+    height: 50vw;
+    max-width: 680px;
+    max-height: 680px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .4;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glowOne {
+    top: -14%;
+    left: -12%;
+    background: radial-gradient(circle, var(--primary), transparent 70%);
+}
+
+.glowTwo {
+    bottom: -18%;
+    right: -10%;
+    background: radial-gradient(circle, var(--accent), transparent 70%);
+}
+
+/* ===========================
+   APP
+=========================== */
+
+.app {
+    width: min(1200px, 95vw);
+    margin: 40px auto;
+    padding: 0;
+}
+
+/* ===== Glass surface — no more backdrop-filter. This class sits on
+   ~7 panels at once (header, 2 preview cards, dropzone, controls,
+   progress, footer), so the blur+saturate pass was really 7 concurrent
+   compositor passes, not one. A denser gradient + inset highlight gets
+   most of the "glass" read without asking the GPU to blur what's
+   behind each panel continuously. .toast is the only backdrop-filter
+   left, and it's one transient element, not seven permanent ones. ===== */
+
+.glass {
+    position: relative;
+    isolation: isolate;
+    background: var(--glass-fill);
+    background-color: rgba(20, 34, 54, .38);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: glassRise .9s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+/* Entrance no longer animates `filter` — animating blur repaints the
+   blurred region every frame, and with 7 panels staggering in that
+   was 7 concurrent animated-blur repaints on load. Opacity + transform
+   reads almost the same and is far cheaper. */
+@keyframes glassRise {
+    0% { opacity: 0; transform: translateY(28px) scale(.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.headerGlass { animation-delay: .05s; }
+.previewSection .previewCard:nth-child(1) { animation-delay: .18s; }
+.previewSection .previewCard:nth-child(2) { animation-delay: .28s; }
+#dropZone { animation-delay: .34s; }
+.controls { animation-delay: .44s; }
+.progressSection { animation-delay: .54s; }
+footer.glass { animation-delay: .64s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .glass, .previewCard, #dropZone, .controls, .progressSection, footer.glass {
+        animation: none;
+    }
+}
+
+.glass::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent);
+    opacity: .55;
+}
+
+.glass::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+    background: linear-gradient(180deg, transparent, rgba(120, 140, 255, .09));
+    pointer-events: none;
+}
+
+.panel { padding: var(--space-md); }
+
+/* ===========================
+   HEADER
+=========================== */
+
+.headerGlass {
+    position: relative;
+    text-align: center;
+    margin-bottom: 36px;
+    padding: 38px var(--space-lg);
+}
+
+.headerGlow {
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    width: 320px;
+    height: 320px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(92, 194, 255, .35), rgba(166, 238, 255, .2) 55%, transparent 75%);
+    filter: blur(36px);
+    opacity: .75;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.headerContent { gap: 16px; }
+
+.logoImage {
+    border-radius: 28%;
+    padding: 5px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .05));
+    border: 1px solid rgba(255, 255, 255, .32);
+    box-shadow: inset 0 0 0 1000px rgba(195, 236, 255, .16), 0 10px 26px rgba(4, 14, 28, .4), inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -10px 18px rgba(92, 194, 255, .3);
+    filter: hue-rotate(-75deg) saturate(1.15) brightness(1.03) contrast(.97);
+}
+
+.logo {
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    font-size: clamp(46px, 6.4vw, 76px);
+    letter-spacing: .5px;
+    line-height: 1;
+    padding: 18px 42px;
+    border-radius: 46% 54% 61% 39% / 50% 42% 58% 50%;
+    background: linear-gradient(100deg, var(--accent) 0%, var(--primary-light) 28%, var(--primary) 54%, var(--primary-light) 78%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, .3), 0 8px 22px rgba(4, 14, 28, .45);
+    animation: dropletForm .9s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+/* frosted plaque behind the wordmark — plain gradient, no extra backdrop-filter */
+.logo::before {
+    content: "";
+    position: absolute;
+    inset: -8px -14px;
+    z-index: -1;
+    border-radius: 46% 54% 61% 39% / 50% 42% 58% 50%;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04) 65%);
+    border: 1px solid rgba(255, 255, 255, .32);
+    box-shadow: 0 22px 54px rgba(4, 14, 28, .4), inset 0 2px 0 rgba(255, 255, 255, .55), inset 0 -16px 30px rgba(92, 194, 255, .3);
+    animation: dropletForm .9s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 16%;
+    width: 44%;
+    height: 40%;
+    z-index: 1;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, .95), transparent 72%);
+    filter: blur(7px);
+    opacity: .3;
+    transform: rotate(-10deg);
+    pointer-events: none;
+}
+
+/* No animated `filter` here either — same reasoning as glassRise. */
+@keyframes dropletForm {
+    0% { opacity: 0; transform: scale(.4) translateY(-34px); }
+    55% { opacity: 1; transform: scale(1.08) translateY(4px); }
+    75% { transform: scale(.96) translateY(-2px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+.title.glitch::before { content: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .logo, .logo::before { animation: none; }
+}
+
+.subtitle,
+.textSecondary {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ===========================
+   PREVIEW CARDS
+=========================== */
+
+.previewCard { transition: transform var(--transition), box-shadow var(--transition); }
+.previewCard:hover { transform: translateY(-3px); }
+
+.panelHeader,
+.cardHeader {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+    border-bottom: 1px solid var(--border);
+}
+
+.cardTitle {
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+.panelBody { padding: var(--space-md); }
+
+.previewFrame img {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    background: rgba(0, 0, 0, .2);
+}
+
+/* ===========================
+   PLACEHOLDER / ICONOGRAPHY
+=========================== */
+
+.placeholder { color: var(--text-muted); }
+
+.placeholder .icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .04));
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.placeholder p { font-size: 14px; font-weight: 500; }
+
+/* ===== Dropzone — waveFlow only runs while .dragging, no idle cost ===== */
+
+#dropZone {
+    text-align: center;
+    padding: var(--space-xl);
+    border: 1.5px dashed var(--border-strong);
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+#dropZone:hover {
+    border-color: rgba(255, 255, 255, .5);
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, .08);
+}
+
+#dropZone.dragging {
+    border-color: var(--primary);
+    transform: scale(1.008);
+    box-shadow: var(--shadow), 0 0 0 1px rgba(92, 194, 255, .3), 0 0 40px rgba(92, 194, 255, .3);
+}
+
+#dropZone.dragging .sectionTitle { color: var(--primary-light); }
+#dropZone.dragging p { color: var(--text); }
+
+#dropZone::after {
+    content: "";
+    position: absolute;
+    left: -50%;
+    bottom: -6px;
+    width: 220%;
+    height: 34px;
+    opacity: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40'><path d='M0,22 C 200,55 400,-8 600,20 C 800,48 1000,-6 1200,22 L1200,40 L0,40 Z' fill='%235CC2FF' fill-opacity='0.45'/></svg>"), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40'><path d='M0,18 C 220,-6 380,50 620,16 C 840,-10 1000,44 1200,18 L1200,40 L0,40 Z' fill='%23A6EEFF' fill-opacity='0.3'/></svg>");
+    background-size: 1200px 34px, 1200px 34px;
+    background-repeat: repeat-x;
+    transition: opacity var(--transition);
+    pointer-events: none;
+}
+
+#dropZone.dragging::after {
+    opacity: 1;
+    animation: waveFlow 5s linear infinite;
+}
+
+@keyframes waveFlow {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: -1200px 0, 1200px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #dropZone.dragging::after { animation: none; }
+}
+
+/* ===== Buttons — sheen only runs on hover, not forever ===== */
+
+button,
+.button {
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    padding: var(--button-padding);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+.primaryButton {
+    position: relative;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border: 1px solid rgba(255, 255, 255, .25);
+    box-shadow: var(--button-glow), inset 0 1px 0 rgba(255, 255, 255, .4);
+    overflow: hidden;
+}
+
+.primaryButton::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+    transform: skewX(-20deg);
+}
+
+.primaryButton:hover::before { animation: buttonSheen .9s ease-in-out; }
+
+@keyframes buttonSheen {
+    0% { left: -60%; }
+    100% { left: 130%; }
+}
+
+.primaryButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(92, 194, 255, .5), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+.primaryButton:active { transform: translateY(0) scale(.98); }
+
+.secondaryButton {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid var(--border);
+}
+
+.secondaryButton:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, .18);
+    box-shadow: var(--shadow-sm);
+}
+
+.secondaryButton:active { transform: translateY(0) scale(.98); }
+
+.secondaryButton:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===== Controls — flat translucent, redundant blur removed (already
+   sits on a blurred .glass panel) ===== */
+
+.label { color: var(--text-muted); font-weight: 600; }
+
+select,
+input,
+.input {
+    background: rgba(255, 255, 255, .1);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl, 999px);
+    padding: 12px 18px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+select:focus,
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(92, 194, 255, .25);
+}
+
+/* ===== Progress — shimmer only runs while progress is visible ===== */
+
+.progressBar {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+#progressFill {
+    position: relative;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--accent));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+
+#progressFill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -2px;
+    width: 24px;
+    height: 100%;
+    background: rgba(255, 255, 255, .55);
+    filter: blur(3px);
+    animation: liquidShimmer 2s ease-in-out infinite;
+}
+
+@keyframes liquidShimmer {
+    0%, 100% { opacity: .4; }
+    50% { opacity: .9; }
+}
+
+#progressText { color: var(--text-muted); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+    #progressFill::after { animation: none; }
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer { color: var(--text-dim); }
+footer strong { color: var(--text-muted); font-weight: 600; }
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .3) transparent;
+}
+
+::-webkit-scrollbar { width: 10px; }
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .2));
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .35));
+}
+
+/* ===========================
+   SELECTION / FOCUS
+=========================== */
+
+::selection { background: var(--primary); color: white; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.themeName::after { content: "Liquid Glass"; }
+
+/* ===== Toast — kept backdrop-filter (transient, not a continuous cost) ===== */
+
+.toast {
+    background: rgba(14, 28, 46, .5);
+    border: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius-md);
+}
+
+.toastIcon {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: linear-gradient(160deg, var(--mint), #21a37e);
+    color: #06210f;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(99, 230, 190, .4);
+}
+
+#toastTitle { font-weight: 700; color: var(--text); }
+#toastMessage { color: var(--text-muted); font-size: .9rem; }

@@ -1,0 +1,628 @@
+/* ===========================
+   IMPORTS
+=========================== */
+
+@import url('../fonts/fonts.css');
+
+/* ===========================
+   AURA THEME VARIABLES (lite)
+   - single static gradient instead of animated hue-shift
+   - no backdrop-filter (huge iGPU cost, especially stacked)
+   - no infinite animations
+=========================== */
+
+:root {
+
+    --bg: #08070d;
+    --bg-secondary: #0b0a14;
+
+    --surface: rgba(255, 255, 255, .04);
+    --surface-light: rgba(255, 255, 255, .07);
+
+    --text: #f4f2fb;
+    --text-muted: #9b96b8;
+
+    --violet: #a78bfa;
+    --pink: #f472b6;
+    --cyan: #67e8f9;
+    --mint: #6ee7b7;
+
+    --primary: #a78bfa;
+    --primary-light: #c4b5fd;
+    --accent: #f472b6;
+
+    --border: rgba(255, 255, 255, .1);
+    --border-glow: rgba(167, 139, 250, .35);
+
+    --shadow: 0 20px 50px rgba(0, 0, 0, .5);
+    --shadow-sm: 0 8px 20px rgba(0, 0, 0, .35);
+
+    --glow: 0 0 20px rgba(167, 139, 250, .2);
+
+    --transition: .2s ease;
+
+    --radius-sm: 18px;
+    --radius-md: 26px;
+    --radius-lg: 36px;
+    --radius-xl: 999px;
+
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 30px;
+    --space-xl: 40px;
+
+    --preview-height: 300px;
+
+    --surface-glass: #100e1a;
+
+    --button-glow: 0 0 16px rgba(167, 139, 250, .3);
+    --button-padding: 15px 30px;
+
+    --font-display: "Outfit", sans-serif;
+    --font-body: "Inter", sans-serif;
+
+    /* static gradient, no animation-driven position sweep */
+    --iris: linear-gradient(100deg,
+        var(--violet) 0%,
+        var(--pink) 30%,
+        var(--cyan) 60%,
+        var(--mint) 80%,
+        var(--violet) 100%);
+
+}
+
+body {
+
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+
+}
+
+/* ===========================
+   BACKGROUND — static, no drift/hue animation
+=========================== */
+
+body {
+
+    background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(167, 139, 250, .1), transparent 60%),
+        linear-gradient(var(--bg), var(--bg-secondary));
+
+}
+
+/* Single static glow instead of 3 animated, blurred, blend-mode layers.
+   No filter:blur() here — use a radial-gradient fade instead, which is
+   far cheaper for the GPU to composite. */
+.backgroundGlow {
+
+    position: fixed;
+    border-radius: 50%;
+    opacity: .35;
+    z-index: -1;
+    pointer-events: none;
+
+}
+
+.glowOne {
+
+    top: -16%;
+    left: -14%;
+    width: 58vw;
+    height: 58vw;
+    max-width: 780px;
+    max-height: 780px;
+    background: radial-gradient(circle, var(--violet), transparent 70%);
+
+}
+
+.glowTwo,
+.glowThree {
+
+    display: none; /* two fewer full-viewport blurred layers */
+
+}
+
+/* ===========================
+   APP
+=========================== */
+
+.app {
+
+    width: min(1200px, 95vw);
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-glass);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+
+}
+
+/* ===========================
+   GLASS — flat panel, no breathing animation
+=========================== */
+
+.glass {
+
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.headerGlass {
+
+    position: relative;
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 42px var(--space-lg);
+
+}
+
+.headerGlow {
+
+    position: absolute;
+    top: -35%;
+    left: 50%;
+    width: 360px;
+    height: 360px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(167, 139, 250, .3), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+
+}
+
+.logoImage {
+
+    border-radius: 30%;
+    padding: 5px;
+    background: var(--iris);
+    box-shadow: var(--glow);
+
+}
+
+.logo {
+
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(42px, 6vw, 66px);
+    letter-spacing: 1px;
+    background: var(--iris);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+}
+
+.glitch::before,
+.glitch::after {
+
+    content: none;
+
+}
+
+.textSecondary {
+
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: .3px;
+
+}
+
+.themeToggle {
+
+    background: #14101f;
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: transform var(--transition);
+
+}
+
+.themeToggle:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.themeName::after {
+
+    content: "Aura";
+
+}
+
+/* ===========================
+   PREVIEW CARDS
+=========================== */
+
+.previewCard {
+
+    transition: transform var(--transition);
+
+}
+
+.previewCard:hover {
+
+    transform: translateY(-3px);
+
+}
+
+.panelHeader,
+.cardHeader {
+
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+    border-bottom: 1px solid var(--border);
+
+}
+
+.cardTitle {
+
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--primary-light);
+
+}
+
+.panelBody {
+
+    padding: var(--space-md);
+
+}
+
+.previewFrame img {
+
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+
+}
+
+/* ===========================
+   PLACEHOLDER
+=========================== */
+
+.placeholder {
+
+    color: var(--text-muted);
+
+}
+
+.placeholder .icon {
+
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    border-radius: 50%;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+
+}
+
+.placeholder p {
+
+    font-weight: 500;
+
+}
+
+/* ===========================
+   DROPZONE — simple hover state, no pulsing halo
+=========================== */
+
+#dropZone {
+
+    position: relative;
+    overflow: hidden;
+    border: 1.5px dashed var(--border-glow);
+    border-radius: var(--radius-md);
+    padding: var(--space-xl);
+    text-align: center;
+    margin-bottom: var(--space-lg);
+    transition: border-color var(--transition);
+
+}
+
+#dropZone:hover {
+
+    border-color: var(--primary-light);
+
+}
+
+.sectionTitle {
+
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--primary-light);
+
+}
+
+#dropZone.dragging {
+
+    border-color: var(--pink);
+    border-style: solid;
+    box-shadow: var(--glow);
+
+}
+
+#dropZone.dragging .sectionTitle {
+
+    color: var(--pink);
+
+}
+
+#dropZone.dragging p {
+
+    color: var(--text);
+
+}
+
+/* ===========================
+   BUTTONS — flat gradient, no position-sweep animation
+=========================== */
+
+button,
+.button {
+
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 600;
+    border-radius: var(--radius-xl);
+    padding: var(--button-padding);
+    transition: transform var(--transition), box-shadow var(--transition);
+
+}
+
+.primaryButton {
+
+    background: var(--iris);
+    color: #14101f;
+    box-shadow: var(--button-glow);
+
+}
+
+.primaryButton:hover {
+
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(167, 139, 250, .4);
+
+}
+
+.primaryButton:active {
+
+    transform: translateY(0) scale(.97);
+
+}
+
+.secondaryButton {
+
+    background: var(--surface-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+
+}
+
+.secondaryButton:hover {
+
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, .1);
+
+}
+
+.secondaryButton:disabled {
+
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+
+}
+
+/* ===========================
+   CONTROLS
+=========================== */
+
+.label {
+
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: .5px;
+
+}
+
+select,
+input,
+.input {
+
+    background: var(--surface-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 12px 18px;
+    font-family: var(--font-body);
+
+}
+
+select:focus,
+input:focus {
+
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, .2);
+
+}
+
+/* ===========================
+   PROGRESS — static fill, no sheen sweep
+=========================== */
+
+.progressBar {
+
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    overflow: hidden;
+
+}
+
+#progressFill {
+
+    width: 0%;
+    height: 100%;
+    background: var(--iris);
+    transition: width .25s;
+
+}
+
+#progressText {
+
+    margin-top: 12px;
+    color: var(--text-muted);
+
+}
+
+/* ===========================
+   SCROLLBAR — solid color, no gradient-clip trick
+=========================== */
+
+* {
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(167, 139, 250, .5) transparent;
+
+}
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: var(--primary);
+    border-radius: 999px;
+
+}
+
+::-webkit-scrollbar-corner {
+
+    background: transparent;
+
+}
+
+/* ===========================
+   FOCUS / SELECTION
+=========================== */
+
+::selection {
+
+    background: var(--primary);
+    color: #14101f;
+
+}
+
+:focus-visible {
+
+    outline: 2px solid var(--primary-light);
+    outline-offset: 3px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+
+    color: var(--text-muted);
+
+}
+
+footer strong {
+
+    color: var(--primary-light);
+    font-weight: 600;
+
+}
+
+/* ===========================
+   TOAST — no blur backdrop
+=========================== */
+
+.toast {
+
+    background: #100d1a;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius-md);
+
+}
+
+.toastIcon {
+
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--iris);
+    color: #14101f;
+    font-weight: 700;
+
+}
+
+#toastTitle {
+
+    font-weight: 600;
+    color: var(--text);
+
+}
+
+#toastMessage {
+
+    color: var(--text-muted);
+    font-size: .9rem;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1100px) {
+
+    .app {
+
+        width: 95vw;
+
+    }
+
+    .logo {
+
+        font-size: 36px;
+
+    }
+
+}

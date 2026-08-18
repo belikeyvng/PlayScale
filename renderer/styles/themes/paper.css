@@ -1,0 +1,835 @@
+/* ===========================
+   IMPORTS
+=========================== */
+
+@import url('../fonts/fonts.css');
+
+/* ===========================
+   PAPER THEME VARIABLES
+   (flat, matte, tactile — nothing
+   glows, nothing blurs, everything
+   sits on the desk like an object)
+=========================== */
+
+:root {
+
+    --bg: #f4ede1;
+    --bg-secondary: #ece2d0;
+
+    --surface: #fffaf1;
+    --surface-light: #fdf7ea;
+
+    --text: #2b2420;
+    --text-muted: #8a7d6b;
+
+    --ink: #b23a2f;
+    --ink-blue: #2c4a6b;
+    --highlighter: #ffd93d;
+
+    --primary: #b23a2f;
+    --primary-light: #d1584a;
+    --accent: #2c4a6b;
+
+    --border: rgba(43, 36, 32, .16);
+    --border-strong: rgba(43, 36, 32, .3);
+
+    /* real drop shadows, not colored glow — like paper sitting slightly off the desk */
+    --shadow: 0 14px 26px rgba(43, 36, 32, .14), 0 2px 6px rgba(43, 36, 32, .08);
+    --shadow-sm: 0 6px 14px rgba(43, 36, 32, .12);
+    --glow: 0 8px 18px rgba(43, 36, 32, .16);
+
+    --transition: .18s ease;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 999px;
+
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 30px;
+    --space-xl: 40px;
+
+    --preview-height: 300px;
+
+    --surface-glass: #f7f0e4;
+
+    --button-glow: 0 8px 18px rgba(178, 58, 47, .28);
+    --button-padding: 13px 26px;
+
+    --font-display: "Special Elite", cursive;
+    --font-body: "Karla", sans-serif;
+
+}
+
+body {
+
+    font-family: var(--font-body);
+
+    background: var(--bg);
+
+    color: var(--text);
+
+}
+
+/* ===========================
+   BACKGROUND — DESK + GRAIN
+=========================== */
+
+body {
+
+    background: var(--bg);
+
+}
+
+.backgroundGlow {
+
+    display: none;
+
+}
+
+/* fine paper-grain noise, subtle, everywhere */
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(rgba(43, 36, 32, .035) 1px, transparent 1px),
+        radial-gradient(rgba(43, 36, 32, .025) 1px, transparent 1px);
+
+    background-size: 3px 3px, 5px 5px;
+
+    background-position: 0 0, 2px 2px;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    opacity: .6;
+
+}
+
+/* ===========================
+   APP
+=========================== */
+
+.app {
+
+    width: min(1200px, 95vw);
+
+    margin: 40px auto;
+
+    padding: 35px;
+
+    border-radius: var(--radius-sm);
+
+    background: var(--surface-glass);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+}
+
+/* ===========================
+   GLASS — a sheet of paper
+=========================== */
+
+.glass {
+
+    position: relative;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-sm);
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: visible;
+
+}
+
+/* scattered-desk effect — each panel sits at a faint natural angle */
+.previewSection .previewCard:nth-child(1) {
+
+    transform: rotate(-.5deg);
+
+}
+
+.previewSection .previewCard:nth-child(2) {
+
+    transform: rotate(.5deg);
+
+}
+
+#dropZone {
+
+    transform: rotate(-.2deg);
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.headerGlass {
+
+    position: relative;
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+    padding: 34px var(--space-lg);
+
+}
+
+.headerGlow {
+
+    display: none;
+
+}
+
+.logoImage {
+
+    border-radius: var(--radius-sm);
+
+    padding: 4px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border-strong);
+
+    box-shadow: var(--shadow-sm);
+
+    transform: rotate(-2deg);
+
+    /* recolors the source artwork toward the paper/ink palette without touching the file —
+       tune this once you can eyeball it against the real logo colors */
+    filter: hue-rotate(94deg) saturate(1.1) brightness(.92) contrast(1.05);
+
+}
+
+.logo {
+
+    position: relative;
+
+    display: inline-block;
+
+    font-family: var(--font-display);
+
+    font-size: clamp(34px, 5vw, 52px);
+
+    letter-spacing: 3px;
+
+    color: var(--ink);
+
+    transform: rotate(-1.5deg);
+
+    /* double-strike rubber-stamp misalignment */
+    text-shadow: 2px 2px 0 rgba(44, 74, 107, .35);
+
+}
+
+.glitch::before,
+.glitch::after {
+
+    content: none;
+
+}
+
+.textSecondary {
+
+    margin-top: 10px;
+
+    color: var(--text-muted);
+
+    font-style: italic;
+
+}
+
+.themeToggle {
+
+    background: var(--surface);
+
+    border: 1px solid var(--border-strong);
+
+    color: var(--text);
+
+    font-weight: 700;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: transform var(--transition), box-shadow var(--transition);
+
+}
+
+.themeToggle:hover {
+
+    transform: translateY(-2px) rotate(-1deg);
+
+    box-shadow: var(--shadow);
+
+}
+
+.themeName::after {
+
+    content: "Paper";
+
+}
+
+/* ===========================
+   PREVIEW CARDS — DOG-EAR FOLD
+=========================== */
+
+.previewCard {
+
+    position: relative;
+
+    transition: transform var(--transition), box-shadow var(--transition);
+
+}
+
+.previewCard:hover {
+
+    transform: translateY(-3px) rotate(0deg);
+
+    box-shadow: var(--shadow);
+
+}
+
+/* folded top-right corner, the paper-theme signature */
+.previewCard::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    right: 0;
+
+    width: 22px;
+
+    height: 22px;
+
+    background: linear-gradient(135deg, transparent 50%, var(--bg-secondary) 50%);
+
+    box-shadow: -2px 2px 4px rgba(43, 36, 32, .15);
+
+    pointer-events: none;
+
+}
+
+.panelHeader,
+.cardHeader {
+
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+
+    border-bottom: 1px dashed var(--border-strong);
+
+}
+
+.cardTitle {
+
+    font-family: var(--font-display);
+
+    font-size: .95rem;
+
+    color: var(--ink-blue);
+
+}
+
+.panelBody {
+
+    padding: var(--space-md);
+
+}
+
+.previewFrame img {
+
+    border-radius: var(--radius-sm);
+
+    border: 1px solid var(--border);
+
+    background: var(--bg);
+
+}
+
+/* ===========================
+   PLACEHOLDER
+=========================== */
+
+.placeholder {
+
+    color: var(--text-muted);
+
+}
+
+.placeholder .icon {
+
+    width: 56px;
+
+    height: 56px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+
+    border-radius: 50%;
+
+    border: 1px dashed var(--border-strong);
+
+}
+
+.placeholder p {
+
+    font-style: italic;
+
+}
+
+/* ===========================
+   DROPZONE — CUT ALONG DOTTED LINE
+=========================== */
+
+#dropZone {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 2px dashed var(--border-strong);
+
+    border-radius: var(--radius-sm);
+
+    padding: var(--space-xl);
+
+    text-align: center;
+
+    margin-bottom: var(--space-lg);
+
+    transition: border-color var(--transition), box-shadow var(--transition);
+
+}
+
+#dropZone:hover {
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.sectionTitle {
+
+    font-family: var(--font-display);
+
+    font-size: 1.3rem;
+
+    color: var(--ink-blue);
+
+}
+
+/* highlighter marker sweeps in behind the content while dragging */
+#dropZone::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: var(--highlighter);
+
+    opacity: 0;
+
+    transform: scaleX(0);
+
+    transform-origin: left;
+
+    z-index: -1;
+
+}
+
+#dropZone.dragging {
+
+    border-color: var(--ink);
+
+    border-style: solid;
+
+}
+
+#dropZone.dragging::before {
+
+    opacity: .22;
+
+    transform: scaleX(1);
+
+    transition: transform .35s ease;
+
+}
+
+#dropZone.dragging .sectionTitle,
+#dropZone.dragging p {
+
+    color: var(--text);
+
+}
+
+/* ===========================
+   BUTTONS — STAMP + STICKY NOTE
+=========================== */
+
+button,
+.button {
+
+    font-family: var(--font-body);
+
+    font-weight: 700;
+
+    letter-spacing: .3px;
+
+    padding: var(--button-padding);
+
+    border-radius: var(--radius-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.primaryButton {
+
+    background: var(--ink);
+
+    color: #fdf2ee;
+
+    box-shadow: var(--button-glow);
+
+    border: 1px solid rgba(0, 0, 0, .1);
+
+}
+
+.primaryButton:hover {
+
+    transform: translateY(-2px) rotate(-.5deg);
+
+    box-shadow: var(--shadow);
+
+}
+
+.primaryButton:active {
+
+    transform: translateY(0) scale(.97);
+
+}
+
+.secondaryButton {
+
+    background: var(--highlighter);
+
+    color: #3a3120;
+
+    border: 1px solid rgba(43, 36, 32, .15);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.secondaryButton:hover {
+
+    transform: translateY(-2px) rotate(.5deg);
+
+    box-shadow: var(--shadow);
+
+}
+
+.secondaryButton:disabled {
+
+    opacity: .4;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+
+}
+
+/* ===========================
+   CONTROLS
+=========================== */
+
+.label {
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+    color: var(--text-muted);
+
+}
+
+select,
+input,
+.input {
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--border-strong);
+
+    border-radius: var(--radius-sm);
+
+    padding: 11px 14px;
+
+    font-family: var(--font-body);
+
+}
+
+select:focus,
+input:focus {
+
+    outline: none;
+
+    border-color: var(--ink-blue);
+
+    box-shadow: 0 0 0 2px rgba(44, 74, 107, .18);
+
+}
+
+/* ===========================
+   PROGRESS — RULED LINE
+=========================== */
+
+.progressBar {
+
+    height: 8px;
+
+    border-radius: var(--radius-xl);
+
+    background: repeating-linear-gradient(
+        90deg,
+        var(--surface),
+        var(--surface) 8px,
+        rgba(43, 36, 32, .06) 8px,
+        rgba(43, 36, 32, .06) 9px
+    );
+
+    border: 1px solid var(--border);
+
+    overflow: hidden;
+
+}
+
+#progressFill {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: var(--ink);
+
+    transition: width .25s;
+
+}
+
+#progressText {
+
+    margin-top: 12px;
+
+    color: var(--text-muted);
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+* {
+
+    scrollbar-width: thin;
+
+    scrollbar-color: var(--border-strong) transparent;
+
+}
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: var(--text-muted);
+
+    border-radius: var(--radius-sm);
+
+    border: 2px solid var(--bg);
+
+    background-clip: padding-box;
+
+}
+
+::-webkit-scrollbar-corner {
+
+    background: transparent;
+
+}
+
+/* ===========================
+   FOCUS / SELECTION
+=========================== */
+
+::selection {
+
+    background: var(--highlighter);
+
+    color: var(--text);
+
+}
+
+:focus-visible {
+
+    outline: 2px solid var(--ink-blue);
+
+    outline-offset: 2px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+
+    color: var(--text-muted);
+
+}
+
+footer strong {
+
+    color: var(--ink);
+
+    font-weight: 700;
+
+}
+
+/* ===========================
+   TOAST
+=========================== */
+
+.toast {
+
+    position: relative;
+
+    background: var(--highlighter);
+
+    border: 1px solid rgba(43, 36, 32, .15);
+
+    box-shadow: var(--shadow);
+
+    border-radius: var(--radius-sm);
+
+    color: #3a3120;
+
+    transform: rotate(-1deg);
+
+}
+
+.toast::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    right: 0;
+
+    width: 16px;
+
+    height: 16px;
+
+    background: linear-gradient(135deg, transparent 50%, rgba(43, 36, 32, .2) 50%);
+
+}
+
+.toastIcon {
+
+    width: 30px;
+
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--ink);
+
+    color: #fdf2ee;
+
+    font-weight: 700;
+
+}
+
+#toastTitle {
+
+    font-weight: 700;
+
+}
+
+#toastMessage {
+
+    font-size: .9rem;
+
+    opacity: .8;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1100px) {
+
+    .app {
+
+        width: 95vw;
+
+    }
+
+}
+
+/* honor reduced motion, even though this theme barely moves to begin with */
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        transition: none !important;
+
+    }
+
+}

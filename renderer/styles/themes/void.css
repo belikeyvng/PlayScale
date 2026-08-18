@@ -1,0 +1,1443 @@
+/* ===========================
+   IMPORTS
+=========================== */
+
+@import url('../fonts/fonts.css');
+
+/* ===========================
+   VOID THEME VARIABLES
+   (space black, not matte black —
+   nothing here has a surface until
+   it needs to glow, then it's the
+   only light in the room)
+=========================== */
+
+:root {
+
+    --bg: #000103;
+    --bg-secondary: #000000;
+
+    --surface: rgba(255, 255, 255, .012);
+    --surface-light: rgba(255, 255, 255, .03);
+
+    --text: #d8dce6;
+    --text-muted: #4c5064;
+
+    --primary: #ffffff;
+    --primary-light: #ffffff;
+    --accent: #cfd8ff;
+
+    /* nebula colors exist ONLY at near-zero opacity in the background — never on UI elements */
+    --nebula-violet: #6a5acd;
+    --nebula-teal: #2dd4bf;
+    --nebula-amber: #e8b76a;
+
+    --border: rgba(255, 255, 255, .05);
+    --border-strong: rgba(255, 255, 255, .16);
+
+    --shadow: 0 40px 100px rgba(0, 0, 0, .8);
+    --shadow-sm: 0 16px 40px rgba(0, 0, 0, .6);
+
+    /* the one dramatic thing in this file — reserved, never used casually */
+    --glow:
+        0 0 2px #fff,
+        0 0 20px rgba(255, 255, 255, .8),
+        0 0 60px rgba(255, 255, 255, .45),
+        0 0 130px rgba(255, 255, 255, .2);
+
+    --glow-soft:
+        0 0 1px #fff,
+        0 0 12px rgba(255, 255, 255, .5),
+        0 0 32px rgba(255, 255, 255, .2);
+
+    --transition: .55s cubic-bezier(.2, .6, .2, 1);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 999px;
+
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 30px;
+    --space-xl: 40px;
+
+    --preview-height: 300px;
+
+    --surface-glass: rgba(0, 0, 0, .3);
+
+    --button-glow: 0 0 24px rgba(255, 255, 255, .3);
+    --button-padding: 14px 30px;
+
+    --font-display: "Sora", sans-serif;
+    --font-body: "Sora", sans-serif;
+
+}
+
+body {
+
+    font-family: var(--font-body);
+
+    font-weight: 300;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+}
+
+/* ===========================
+   BACKGROUND — DEEP FIELD
+=========================== */
+
+body {
+
+    background: var(--bg);
+
+}
+
+/* starfield — two tiled layers at different scales for depth, no two runs identical */
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(1px 1px at 8% 12%, #fff, transparent),
+        radial-gradient(1px 1px at 22% 58%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 37% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 51% 76%, #fff, transparent),
+        radial-gradient(1px 1px at 64% 8%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 78% 46%, #fff, transparent),
+        radial-gradient(1px 1px at 89% 68%, #fff, transparent),
+        radial-gradient(1px 1px at 14% 88%, #fff, transparent),
+        radial-gradient(1px 1px at 93% 18%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 45% 92%, #fff, transparent);
+
+    background-size: 500px 500px;
+
+    opacity: .5;
+
+    pointer-events: none;
+
+    z-index: -2;
+
+}
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(1px 1px at 15% 35%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 60%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 82% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 30% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 95% 90%, #fff, transparent);
+
+    background-size: 340px 340px;
+
+    background-position: 60px 40px;
+
+    opacity: .3;
+
+    animation: twinkle 6s ease-in-out infinite;
+
+    pointer-events: none;
+
+    z-index: -2;
+
+}
+
+@keyframes twinkle {
+
+    0%, 100% {
+
+        opacity: .2;
+
+    }
+
+    50% {
+
+        opacity: .55;
+
+    }
+
+}
+
+/* nebula — barely there, huge blur, near-zero opacity, this is the "almost no color" */
+.backgroundGlow {
+
+    position: fixed;
+
+    border-radius: 50%;
+
+    filter: blur(140px);
+
+    opacity: .07;
+
+    z-index: -3;
+
+    pointer-events: none;
+
+    animation: nebulaDrift 60s ease-in-out infinite;
+
+}
+
+.glowOne {
+
+    top: -20%;
+
+    left: -14%;
+
+    width: 60vw;
+
+    height: 60vw;
+
+    max-width: 820px;
+
+    max-height: 820px;
+
+    background: radial-gradient(circle, var(--nebula-violet), transparent 70%);
+
+}
+
+.glowTwo {
+
+    bottom: -22%;
+
+    right: -14%;
+
+    width: 54vw;
+
+    height: 54vw;
+
+    max-width: 760px;
+
+    max-height: 760px;
+
+    background: radial-gradient(circle, var(--nebula-teal), transparent 70%);
+
+    animation-delay: -20s;
+
+}
+
+.glowThree {
+
+    top: 38%;
+
+    right: 20%;
+
+    width: 32vw;
+
+    height: 32vw;
+
+    max-width: 480px;
+
+    max-height: 480px;
+
+    background: radial-gradient(circle, var(--nebula-amber), transparent 70%);
+
+    animation-delay: -40s;
+
+}
+
+@keyframes nebulaDrift {
+
+    0%, 100% {
+
+        transform: translate(0, 0) scale(1);
+
+    }
+
+    50% {
+
+        transform: translate(4%, -3%) scale(1.15);
+
+    }
+
+}
+
+/* a distant ringed planet, low in the corner — decorative, quiet */
+.app::after {
+
+    content: "";
+
+    position: fixed;
+
+    bottom: -8vw;
+
+    right: -6vw;
+
+    width: 22vw;
+
+    height: 22vw;
+
+    max-width: 300px;
+
+    max-height: 300px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle at 35% 32%, rgba(216, 220, 230, .12), rgba(0, 0, 0, 0) 60%);
+
+    box-shadow: inset -30px -14px 60px rgba(0, 0, 0, .8);
+
+    z-index: -2;
+
+    pointer-events: none;
+
+}
+
+.app::before {
+
+    content: "";
+
+    position: fixed;
+
+    bottom: -1vw;
+
+    right: -12vw;
+
+    width: 38vw;
+
+    height: 8vw;
+
+    max-width: 480px;
+
+    max-height: 100px;
+
+    border: 1px solid rgba(255, 255, 255, .06);
+
+    border-radius: 50%;
+
+    transform: rotate(-10deg);
+
+    z-index: -2;
+
+    pointer-events: none;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::after,
+    .backgroundGlow {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   APP
+=========================== */
+
+.app {
+
+    width: min(1200px, 95vw);
+
+    margin: 40px auto;
+
+    padding: 35px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--surface-glass);
+
+    border: 1px solid var(--border);
+
+}
+
+/* ===========================
+   GLASS — a panel that almost
+   isn't there
+=========================== */
+
+.glass {
+
+    position: relative;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    transition: border-color var(--transition), box-shadow var(--transition);
+
+}
+
+.glass:hover {
+
+    border-color: var(--border-strong);
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.headerGlass {
+
+    position: relative;
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+    padding: 46px var(--space-lg);
+
+}
+
+.headerGlow {
+
+    display: none;
+
+}
+
+.logoImage {
+
+    border-radius: 50%;
+
+    padding: 5px;
+
+    background: transparent;
+
+    border: 1px solid var(--border-strong);
+
+    box-shadow: var(--glow-soft);
+
+    filter: grayscale(1) brightness(1.3) contrast(1.1);
+
+}
+
+.logo {
+
+    position: relative;
+
+    display: inline-block;
+
+    font-family: var(--font-display);
+
+    font-weight: 300;
+
+    font-size: clamp(38px, 5.5vw, 60px);
+
+    letter-spacing: 10px;
+
+    color: #fff;
+
+    text-shadow: var(--glow);
+
+    animation: pulseVoid 5s ease-in-out infinite;
+
+}
+
+@keyframes pulseVoid {
+
+    0%, 100% {
+
+        text-shadow:
+            0 0 2px #fff,
+            0 0 16px rgba(255, 255, 255, .7),
+            0 0 44px rgba(255, 255, 255, .35),
+            0 0 100px rgba(255, 255, 255, .15);
+
+    }
+
+    50% {
+
+        text-shadow: var(--glow);
+
+    }
+
+}
+
+.glitch::before,
+.glitch::after {
+
+    content: none;
+
+}
+
+.textSecondary {
+
+    margin-top: 14px;
+
+    color: var(--text-muted);
+
+    letter-spacing: 2px;
+
+    font-size: .85rem;
+
+    text-transform: uppercase;
+
+}
+
+.themeToggle {
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    transition: color var(--transition), border-color var(--transition), box-shadow var(--transition);
+
+}
+
+.themeToggle:hover {
+
+    color: #fff;
+
+    border-color: var(--border-strong);
+
+    box-shadow: var(--glow-soft);
+
+}
+
+.themeName::after {
+
+    content: "Void";
+
+}
+
+/* ===========================
+   PREVIEW CARDS
+=========================== */
+
+.previewCard {
+
+    transition: border-color var(--transition), box-shadow var(--transition);
+
+}
+
+.previewCard:hover {
+
+    border-color: var(--border-strong);
+
+    box-shadow: var(--glow-soft);
+
+}
+
+.panelHeader,
+.cardHeader {
+
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.cardTitle {
+
+    font-weight: 400;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    font-size: .8rem;
+
+    color: var(--text-muted);
+
+}
+
+.panelBody {
+
+    padding: var(--space-md);
+
+}
+
+.previewFrame img {
+
+    border-radius: var(--radius-sm);
+
+    border: 1px solid var(--border);
+
+    background: var(--bg);
+
+    filter: grayscale(.3) contrast(1.05) brightness(.95);
+
+}
+
+/* ===========================
+   PLACEHOLDER
+=========================== */
+
+.placeholder {
+
+    color: var(--text-muted);
+
+}
+
+.placeholder .icon {
+
+    width: 54px;
+
+    height: 54px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border);
+
+    filter: grayscale(1) brightness(1.4);
+
+}
+
+.placeholder p {
+
+    letter-spacing: .5px;
+
+}
+
+/* ===========================
+   DROPZONE — EVENT HORIZON
+=========================== */
+
+#dropZone {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px dashed var(--border-strong);
+
+    border-radius: var(--radius-md);
+
+    padding: var(--space-xl);
+
+    text-align: center;
+
+    margin-bottom: var(--space-lg);
+
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+
+}
+
+#dropZone:hover {
+
+    border-color: rgba(255, 255, 255, .4);
+
+    box-shadow: var(--glow-soft);
+
+}
+
+.sectionTitle {
+
+    font-weight: 300;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    font-size: 1rem;
+
+    color: var(--text-muted);
+
+}
+
+#dropZone.dragging {
+
+    border-color: #fff;
+
+    border-style: solid;
+
+    transform: scale(1.006);
+
+    box-shadow: var(--glow);
+
+}
+
+#dropZone.dragging .sectionTitle,
+#dropZone.dragging p {
+
+    color: #fff;
+
+}
+
+/* a burst of light radiating outward the instant a drag starts */
+#dropZone::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow: var(--glow);
+
+    transform: translate(-50%, -50%) scale(0);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+#dropZone.dragging::after {
+
+    animation: burst 1.4s ease-out infinite;
+
+}
+
+@keyframes burst {
+
+    0% {
+
+        transform: translate(-50%, -50%) scale(0);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: translate(-50%, -50%) scale(60);
+
+        opacity: 0;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .logo,
+    #dropZone.dragging::after {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   BUTTONS — DARK UNTIL TOUCHED
+=========================== */
+
+button,
+.button {
+
+    color: #fff;
+
+    font-family: var(--font-body);
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    font-size: .8rem;
+
+    border-radius: var(--radius-xl);
+
+    padding: var(--button-padding);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+
+}
+
+.primaryButton {
+
+    background: rgba(255, 255, 255, .06);
+
+    border: 1px solid var(--border-strong);
+
+}
+
+.primaryButton:hover {
+
+    background: #fff;
+
+    color: #000;
+
+    border-color: #fff;
+
+    box-shadow: var(--glow);
+
+    transform: translateY(-2px);
+
+}
+
+.primaryButton:active {
+
+    transform: translateY(0) scale(.97);
+
+}
+
+.secondaryButton {
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    border: 1px solid var(--border);
+
+}
+
+.secondaryButton:hover {
+
+    color: #fff;
+
+    border-color: var(--border-strong);
+
+    box-shadow: var(--glow-soft);
+
+}
+
+.secondaryButton:disabled {
+
+    opacity: .3;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    transform: none;
+
+}
+
+/* ===========================
+   CONTROLS
+=========================== */
+
+.label {
+
+    color: var(--text-muted);
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    font-size: .7rem;
+
+}
+
+select,
+input,
+.input {
+
+    background: rgba(255, 255, 255, .02);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-sm);
+
+    padding: 12px 16px;
+
+    font-family: var(--font-body);
+
+    transition: border-color var(--transition), box-shadow var(--transition);
+
+}
+
+select:focus,
+input:focus {
+
+    outline: none;
+
+    border-color: rgba(255, 255, 255, .5);
+
+    box-shadow: var(--glow-soft);
+
+}
+
+/* ===========================
+   PROGRESS — THE ONLY LIGHT
+   MOVING ACROSS THE VOID
+=========================== */
+
+.progressBar {
+
+    height: 4px;
+
+    border-radius: var(--radius-xl);
+
+    background: rgba(255, 255, 255, .05);
+
+    overflow: visible;
+
+}
+
+#progressFill {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: #fff;
+
+    box-shadow: var(--glow);
+
+    transition: width .3s ease;
+
+}
+
+#progressText {
+
+    margin-top: 14px;
+
+    color: var(--text-muted);
+
+    letter-spacing: 1px;
+
+    font-size: .8rem;
+
+    text-transform: uppercase;
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+* {
+
+    scrollbar-width: thin;
+
+    scrollbar-color: rgba(255, 255, 255, .2) transparent;
+
+}
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: rgba(255, 255, 255, .18);
+
+    border-radius: 999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: rgba(255, 255, 255, .4);
+
+}
+
+::-webkit-scrollbar-corner {
+
+    background: transparent;
+
+}
+
+/* ===========================
+   FOCUS / SELECTION
+=========================== */
+
+::selection {
+
+    background: #fff;
+
+    color: #000;
+
+}
+
+:focus-visible {
+
+    outline: 1px solid #fff;
+
+    outline-offset: 3px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+
+    color: var(--text-muted);
+
+    font-size: .8rem;
+
+    letter-spacing: .5px;
+
+}
+
+footer strong {
+
+    color: #fff;
+
+    font-weight: 500;
+
+}
+
+/* ===========================
+   TOAST
+=========================== */
+
+.toast {
+
+    background: rgba(0, 0, 0, .7);
+
+    border: 1px solid var(--border-strong);
+
+    box-shadow: var(--shadow), var(--glow-soft);
+
+    border-radius: var(--radius-md);
+
+}
+
+.toastIcon {
+
+    color: #fff;
+
+    text-shadow: var(--glow-soft);
+
+}
+
+#toastTitle {
+
+    color: #fff;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    font-size: .85rem;
+
+}
+
+#toastMessage {
+
+    color: var(--text-muted);
+
+    font-size: .85rem;
+
+}
+
+/* ===========================
+   EASTER EGGS — LIVING SCENE
+   These are injected at runtime by void-unlock.js
+   when the theme activates, and removed when it
+   deactivates. They only ever exist while you're
+   actually inside the void.
+=========================== */
+
+.voidScene {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -1;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+}
+
+/* ---- shooting stars ---- */
+
+.voidShootingStar {
+
+    position: absolute;
+
+    top: var(--sy, 20%);
+
+    left: var(--sx, 10%);
+
+    width: 2px;
+
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow: 0 0 6px 2px rgba(255, 255, 255, .7);
+
+    opacity: 0;
+
+    animation: voidShoot var(--dur, 4s) linear var(--delay, 0s) infinite;
+
+}
+
+.voidShootingStar::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 100%;
+
+    width: 90px;
+
+    height: 1px;
+
+    background: linear-gradient(90deg, rgba(255, 255, 255, .85), transparent);
+
+    transform: translateY(-50%) rotate(180deg);
+
+    transform-origin: left center;
+
+}
+
+@keyframes voidShoot {
+
+    0% {
+
+        transform: translate(0, 0) rotate(var(--angle, -35deg));
+
+        opacity: 0;
+
+    }
+
+    3% {
+
+        opacity: 1;
+
+    }
+
+    16% {
+
+        opacity: 1;
+
+    }
+
+    26% {
+
+        transform: translate(var(--dx, 340px), var(--dy, 240px)) rotate(var(--angle, -35deg));
+
+        opacity: 0;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+    }
+
+}
+
+/* ---- mini orbiting system, top-left ---- */
+
+.voidOrbitWrap {
+
+    position: absolute;
+
+    top: 6%;
+
+    left: 4%;
+
+    width: 0;
+
+    height: 0;
+
+}
+
+.voidOrbitRing {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: var(--ring-size, 220px);
+
+    height: var(--ring-size, 220px);
+
+    margin-top: calc(var(--ring-size, 220px) / -2);
+
+    margin-left: calc(var(--ring-size, 220px) / -2);
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, .05);
+
+    animation: voidSpin var(--ring-dur, 60s) linear infinite;
+
+}
+
+.voidOrbitRing.reverse {
+
+    animation-direction: reverse;
+
+}
+
+@keyframes voidSpin {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+.voidPlanet {
+
+    position: absolute;
+
+    top: -1px;
+
+    left: 50%;
+
+    width: var(--planet-size, 8px);
+
+    height: var(--planet-size, 8px);
+
+    margin-left: calc(var(--planet-size, 8px) / -2);
+
+    margin-top: calc(var(--planet-size, 8px) / -2);
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle at 32% 28%, #fff, #6b6f80 55%, #05060a 100%);
+
+    box-shadow: 0 0 8px rgba(255, 255, 255, .35);
+
+}
+
+/* ---- moon, orbiting the ringed planet already anchored bottom-right ---- */
+
+.voidMoonWrap {
+
+    position: fixed;
+
+    bottom: -8vw;
+
+    right: -6vw;
+
+    width: 22vw;
+
+    height: 22vw;
+
+    max-width: 300px;
+
+    max-height: 300px;
+
+}
+
+.voidMoonOrbit {
+
+    position: absolute;
+
+    inset: -18%;
+
+    animation: voidSpin 22s linear infinite;
+
+}
+
+.voidMoon {
+
+    position: absolute;
+
+    top: 4%;
+
+    left: 50%;
+
+    width: 7px;
+
+    height: 7px;
+
+    margin-left: -3.5px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle at 35% 30%, #fff, #888 60%, #111);
+
+    box-shadow: 0 0 6px rgba(255, 255, 255, .4);
+
+}
+
+/* ---- rare cameo: a satellite drifting the width of the screen ---- */
+
+.voidSatellite {
+
+    position: absolute;
+
+    top: 14%;
+
+    left: -4%;
+
+    width: 10px;
+
+    height: 4px;
+
+    border-radius: 1px;
+
+    background: rgba(255, 255, 255, .5);
+
+    box-shadow: 0 0 4px rgba(255, 255, 255, .5);
+
+    animation: voidDrift 50s linear infinite;
+
+    animation-delay: 6s;
+
+}
+
+.voidSatellite::before,
+.voidSatellite::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -3px;
+
+    width: 3px;
+
+    height: 10px;
+
+    background: rgba(255, 255, 255, .25);
+
+}
+
+.voidSatellite::before {
+
+    left: -1px;
+
+}
+
+.voidSatellite::after {
+
+    right: -1px;
+
+}
+
+@keyframes voidDrift {
+
+    0% {
+
+        transform: translateX(0) translateY(0);
+
+        opacity: 0;
+
+    }
+
+    4% {
+
+        opacity: .8;
+
+    }
+
+    50% {
+
+        transform: translateX(60vw) translateY(4vh);
+
+    }
+
+    96% {
+
+        opacity: .8;
+
+    }
+
+    100% {
+
+        transform: translateX(112vw) translateY(6vh);
+
+        opacity: 0;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .voidShootingStar,
+    .voidOrbitRing,
+    .voidMoonOrbit,
+    .voidSatellite {
+
+        animation: none;
+
+        opacity: 0;
+
+    }
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1100px) {
+
+    .app {
+
+        width: 95vw;
+
+    }
+
+    .app::after,
+    .app::before {
+
+        display: none;
+
+    }
+
+    .logo {
+
+        font-size: 34px;
+
+        letter-spacing: 5px;
+
+    }
+
+    .voidScene {
+
+        display: none;
+
+    }
+
+}

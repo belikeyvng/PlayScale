@@ -1,0 +1,1104 @@
+/* ===========================
+   IMPORTS
+=========================== */
+
+@import url('../fonts/fonts.css');
+
+/* ===========================
+   TERMINAL THEME VARIABLES
+   (phosphor CRT — one channel of
+   green light on black glass)
+=========================== */
+
+:root {
+
+    --bg: #000000;
+    --bg-secondary: #001005;
+
+    --surface: rgba(57, 255, 136, .03);
+    --surface-light: rgba(57, 255, 136, .07);
+
+    --text: #39ff88;
+    --text-muted: #1f8f4a;
+
+    --primary: #39ff88;
+    --primary-light: #9dffc4;
+    --accent: #ffb000;
+    --danger: #ff4d4d;
+
+    --border: rgba(57, 255, 136, .3);
+    --border-strong: rgba(57, 255, 136, .55);
+
+    --shadow: 0 30px 70px rgba(0, 0, 0, .8);
+    --shadow-sm: 0 10px 24px rgba(0, 0, 0, .7);
+
+    --glow:
+        0 0 4px var(--primary),
+        0 0 14px rgba(57, 255, 136, .5);
+
+    --transition: .12s steps(3, end);
+
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 14px;
+    --radius-xl: 2px;
+
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 18px;
+    --space-lg: 30px;
+    --space-xl: 40px;
+
+    --preview-height: 300px;
+
+    --surface-glass: rgba(0, 6, 2, .92);
+
+    --button-glow: 0 0 10px rgba(57, 255, 136, .3);
+    --button-padding: 12px 24px;
+
+    --font-body: "Share Tech Mono", monospace;
+    --font-display: "Share Tech Mono", monospace;
+
+}
+
+body {
+
+    font-family: var(--font-body);
+
+    background: var(--bg);
+
+    color: var(--text);
+
+}
+
+/* ===========================
+   BACKGROUND — SCANLINES + VIGNETTE
+=========================== */
+
+.backgroundGlow {
+
+    display: none;
+
+}
+
+body {
+
+    background:
+        radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .75) 100%),
+        var(--bg);
+
+}
+
+/* horizontal scanline texture, fixed over everything */
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, .35) 0px,
+        rgba(0, 0, 0, .35) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    mix-blend-mode: multiply;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+}
+
+/* a bright horizontal band drifting down the screen, like an interlaced refresh */
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background: linear-gradient(180deg, transparent 0%, rgba(57, 255, 136, .05) 50%, transparent 100%);
+
+    background-size: 100% 220px;
+
+    animation: refresh 5s linear infinite;
+
+    pointer-events: none;
+
+    z-index: 998;
+
+}
+
+@keyframes refresh {
+
+    from {
+
+        background-position: 0 -220px;
+
+    }
+
+    to {
+
+        background-position: 0 100vh;
+
+    }
+
+}
+
+/* faint brightness flicker, kept tiny on purpose */
+.app {
+
+    animation: flicker 6s linear infinite;
+
+}
+
+@keyframes flicker {
+
+    0%, 96%, 100% {
+
+        filter: brightness(1);
+
+    }
+
+    97% {
+
+        filter: brightness(.94);
+
+    }
+
+    98% {
+
+        filter: brightness(1.03);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::after,
+    .app {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   APP — THE MONITOR
+=========================== */
+
+.app {
+
+    width: min(1200px, 95vw);
+
+    margin: 40px auto;
+
+    padding: 35px;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--surface-glass);
+
+    border: 2px solid var(--border-strong);
+
+    box-shadow: var(--shadow), inset 0 0 60px rgba(0, 0, 0, .8);
+
+}
+
+/* ===========================
+   GLASS — a black panel
+=========================== */
+
+.glass {
+
+    position: relative;
+
+    background: rgba(0, 8, 3, .7);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.headerGlass {
+
+    position: relative;
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+    padding: 30px var(--space-lg);
+
+}
+
+.headerGlow {
+
+    display: none;
+
+}
+
+.logoImage {
+
+    border-radius: var(--radius-sm);
+
+    padding: 3px;
+
+    background: var(--bg);
+
+    border: 1px solid var(--border-strong);
+
+    box-shadow: var(--glow);
+
+    filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3.5) brightness(.9);
+
+}
+
+.logo {
+
+    position: relative;
+
+    display: inline-block;
+
+    font-family: var(--font-display);
+
+    font-weight: 400;
+
+    font-size: clamp(30px, 4.4vw, 46px);
+
+    letter-spacing: 3px;
+
+    color: var(--primary);
+
+    text-shadow: var(--glow);
+
+}
+
+.logo::before {
+
+    content: "[ ";
+
+    color: var(--text-muted);
+
+}
+
+.logo::after {
+
+    content: " ]";
+
+    color: var(--text-muted);
+
+}
+
+.glitch::before,
+.glitch::after {
+
+    /* the brackets above are the real ::before/::after now — kill the legacy glitch layers */
+
+}
+
+.title.glitch::before {
+
+    content: "[ ";
+
+    position: static;
+
+    width: auto;
+
+    color: var(--text-muted);
+
+}
+
+.title.glitch::after {
+
+    content: " ]";
+
+    position: static;
+
+    width: auto;
+
+    color: var(--text-muted);
+
+}
+
+.textSecondary {
+
+    margin-top: 12px;
+
+    color: var(--text-muted);
+
+}
+
+.textSecondary::before {
+
+    content: "> ";
+
+    color: var(--accent);
+
+}
+
+.textSecondary::after {
+
+    content: "\2588";
+
+    margin-left: 2px;
+
+    animation: blink 1s steps(1, end) infinite;
+
+}
+
+@keyframes blink {
+
+    0%, 50% {
+
+        opacity: 1;
+
+    }
+
+    51%, 100% {
+
+        opacity: 0;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .textSecondary::after {
+
+        animation: none;
+
+        opacity: 1;
+
+    }
+
+}
+
+/* fake boot log — reveals line by line via a stepped max-height animation */
+#dropTitle {
+
+    position: relative;
+
+}
+
+.headerGlass::after {
+
+    content: "BIOS v4.2.0 ................ OK\A LOADING KERNEL ............. OK\A MOUNTING ESRGAN CORE ....... OK\A SYSTEM READY_";
+
+    display: block;
+
+    white-space: pre-line;
+
+    text-align: left;
+
+    max-width: 340px;
+
+    margin: 22px auto 0;
+
+    font-size: .78rem;
+
+    line-height: 1.7;
+
+    color: var(--text-muted);
+
+    overflow: hidden;
+
+    max-height: 0;
+
+    animation: bootReveal 2.4s steps(4, end) forwards;
+
+    animation-delay: .4s;
+
+}
+
+@keyframes bootReveal {
+
+    from {
+
+        max-height: 0;
+
+    }
+
+    to {
+
+        max-height: 96px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .headerGlass::after {
+
+        animation: none;
+
+        max-height: 96px;
+
+    }
+
+}
+
+.themeToggle {
+
+    background: var(--bg);
+
+    border: 1px solid var(--border-strong);
+
+    color: var(--primary);
+
+    box-shadow: var(--glow);
+
+    transition: transform var(--transition), box-shadow var(--transition);
+
+}
+
+.themeToggle:hover {
+
+    background: var(--primary);
+
+    color: var(--bg);
+
+}
+
+.themeName::after {
+
+    content: "Terminal";
+
+}
+
+/* ===========================
+   PREVIEW CARDS — WINDOW CHROME
+=========================== */
+
+.previewCard {
+
+    transition: box-shadow var(--transition);
+
+}
+
+.previewCard:hover {
+
+    box-shadow: var(--shadow-sm), var(--glow);
+
+}
+
+.panelHeader,
+.cardHeader {
+
+    position: relative;
+
+    padding: 26px var(--space-md) var(--space-sm);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+/* three dots — red / amber / green — like a terminal window titlebar */
+.cardHeader::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+
+    left: var(--space-md);
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: var(--danger);
+
+    box-shadow: 16px 0 0 var(--accent), 32px 0 0 var(--primary);
+
+}
+
+.cardTitle {
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+
+    color: var(--primary);
+
+}
+
+.cardTitle::before {
+
+    content: "~/ ";
+
+    color: var(--text-muted);
+
+}
+
+.panelBody {
+
+    padding: var(--space-md);
+
+}
+
+.previewFrame img {
+
+    border-radius: var(--radius-sm);
+
+    border: 1px solid var(--border);
+
+    background: var(--bg);
+
+    filter: grayscale(.2) contrast(1.05);
+
+}
+
+/* ===========================
+   PLACEHOLDER
+=========================== */
+
+.placeholder {
+
+    color: var(--text-muted);
+
+}
+
+.placeholder .icon {
+
+    width: 54px;
+
+    height: 54px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-sm);
+
+}
+
+/* ===========================
+   DROPZONE — SHELL PROMPT
+=========================== */
+
+#dropZone {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px dashed var(--border-strong);
+
+    border-radius: var(--radius-md);
+
+    padding: var(--space-xl);
+
+    text-align: center;
+
+    margin-bottom: var(--space-lg);
+
+    transition: border-color var(--transition), box-shadow var(--transition);
+
+}
+
+#dropZone:hover {
+
+    box-shadow: var(--glow);
+
+}
+
+.sectionTitle {
+
+    font-weight: 400;
+
+    letter-spacing: .5px;
+
+    color: var(--primary);
+
+    text-shadow: var(--glow);
+
+}
+
+.sectionTitle::before {
+
+    content: "$ ";
+
+    color: var(--accent);
+
+}
+
+#dropZone.dragging {
+
+    border-color: var(--accent);
+
+    border-style: solid;
+
+    box-shadow: 0 0 4px var(--accent), 0 0 20px rgba(255, 176, 0, .3);
+
+}
+
+#dropZone.dragging .sectionTitle {
+
+    color: var(--accent);
+
+    text-shadow: 0 0 8px var(--accent);
+
+}
+
+#dropZone.dragging .sectionTitle::before {
+
+    content: "> ";
+
+}
+
+#dropZone.dragging p {
+
+    color: var(--text);
+
+}
+
+#dropZone::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -100%;
+
+    top: 0;
+
+    width: 40%;
+
+    height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(57, 255, 136, .15), transparent);
+
+    opacity: 0;
+
+}
+
+#dropZone.dragging::after {
+
+    opacity: 1;
+
+    animation: scan .8s linear infinite;
+
+}
+
+@keyframes scan {
+
+    from {
+
+        left: -40%;
+
+    }
+
+    to {
+
+        left: 120%;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dropZone.dragging::after {
+
+        animation: none;
+
+    }
+
+}
+
+/* ===========================
+   BUTTONS — BRACKETED, INVERTS ON HOVER
+=========================== */
+
+button,
+.button {
+
+    background: transparent;
+
+    color: var(--primary);
+
+    font-family: var(--font-body);
+
+    letter-spacing: 1px;
+
+    border: 1px solid var(--primary);
+
+    border-radius: var(--radius-sm);
+
+    padding: var(--button-padding);
+
+    transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+
+}
+
+button::before,
+.button::before {
+
+    content: "[ ";
+
+}
+
+button::after,
+.button::after {
+
+    content: " ]";
+
+}
+
+.primaryButton {
+
+    box-shadow: var(--button-glow);
+
+}
+
+.primaryButton:hover {
+
+    background: var(--primary);
+
+    color: var(--bg);
+
+    box-shadow: var(--glow);
+
+}
+
+.primaryButton:active {
+
+    transform: scale(.97);
+
+}
+
+.secondaryButton {
+
+    color: var(--accent);
+
+    border-color: var(--accent);
+
+}
+
+.secondaryButton:hover {
+
+    background: var(--accent);
+
+    color: var(--bg);
+
+    box-shadow: 0 0 14px rgba(255, 176, 0, .4);
+
+}
+
+.secondaryButton:disabled {
+
+    opacity: .35;
+
+    cursor: not-allowed;
+
+    background: transparent;
+
+    color: var(--text-muted);
+
+    border-color: var(--border);
+
+}
+
+/* ===========================
+   CONTROLS
+=========================== */
+
+.label {
+
+    color: var(--text-muted);
+
+    letter-spacing: 1px;
+
+}
+
+.label::before {
+
+    content: "# ";
+
+}
+
+select,
+input,
+.input {
+
+    background: var(--bg);
+
+    color: var(--primary);
+
+    border: 1px solid var(--border-strong);
+
+    border-radius: var(--radius-sm);
+
+    padding: 11px 14px;
+
+    font-family: var(--font-body);
+
+    caret-color: var(--primary);
+
+}
+
+select:focus,
+input:focus {
+
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: var(--glow);
+
+}
+
+/* ===========================
+   PROGRESS — CHARACTER BLOCKS
+=========================== */
+
+.progressBar {
+
+    height: 10px;
+
+    border-radius: var(--radius-sm);
+
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(57, 255, 136, .06),
+        rgba(57, 255, 136, .06) 8px,
+        transparent 8px,
+        transparent 10px
+    );
+
+    border: 1px solid var(--border);
+
+    overflow: hidden;
+
+}
+
+#progressFill {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary) 8px,
+        rgba(0, 0, 0, .4) 8px,
+        rgba(0, 0, 0, .4) 10px
+    );
+
+    box-shadow: var(--glow);
+
+    transition: width .2s steps(10, end);
+
+}
+
+#progressText {
+
+    margin-top: 12px;
+
+    color: var(--text-muted);
+
+}
+
+#progressText::before {
+
+    content: "> ";
+
+    color: var(--accent);
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+* {
+
+    scrollbar-width: thin;
+
+    scrollbar-color: var(--primary) transparent;
+
+}
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: var(--primary);
+
+    border-radius: var(--radius-sm);
+
+    border: 2px solid var(--bg);
+
+    background-clip: padding-box;
+
+    box-shadow: var(--glow);
+
+}
+
+::-webkit-scrollbar-corner {
+
+    background: transparent;
+
+}
+
+/* ===========================
+   FOCUS / SELECTION
+=========================== */
+
+::selection {
+
+    background: var(--primary);
+
+    color: var(--bg);
+
+}
+
+:focus-visible {
+
+    outline: 1px solid var(--primary);
+
+    outline-offset: 2px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer {
+
+    color: var(--text-muted);
+
+    font-size: .85rem;
+
+}
+
+footer::before {
+
+    content: "// ";
+
+}
+
+footer strong {
+
+    color: var(--primary);
+
+    font-weight: 400;
+
+}
+
+/* ===========================
+   TOAST
+=========================== */
+
+.toast {
+
+    background: var(--bg);
+
+    border: 1px solid var(--border-strong);
+
+    box-shadow: var(--shadow-sm), var(--glow);
+
+    border-radius: var(--radius-sm);
+
+}
+
+.toastIcon {
+
+    color: var(--primary);
+
+    text-shadow: var(--glow);
+
+}
+
+.toastIcon::before {
+
+    content: "[";
+
+}
+
+.toastIcon::after {
+
+    content: "]";
+
+}
+
+#toastTitle {
+
+    color: var(--primary);
+
+}
+
+#toastTitle::before {
+
+    content: "> ";
+
+    color: var(--accent);
+
+}
+
+#toastMessage {
+
+    color: var(--text-muted);
+
+    font-size: .85rem;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1100px) {
+
+    .app {
+
+        width: 95vw;
+
+    }
+
+    .headerGlass::after {
+
+        display: none;
+
+    }
+
+}

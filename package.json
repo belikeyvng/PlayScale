@@ -1,0 +1,47 @@
+{
+  "name": "playscale",
+  "productName": "PlayScale",
+  "version": "1.0.0",
+  "description": "AI Image Upscaler powered by Real-ESRGAN",
+  "main": "main.js",
+  "author": "Jesse Emmanuel",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^43.1.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.pressplaii.playscale",
+    "productName": "PlayScale",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!release/**"
+    ],
+    "extraResources": [
+      {
+        "from": "realesrgan",
+        "to": "realesrgan"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PlayScale"
+    }
+  }
+}

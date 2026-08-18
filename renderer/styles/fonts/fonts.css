@@ -1,0 +1,744 @@
+/* baloo-2-latin-500-normal */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/baloo-2-latin-500-normal.woff2) format('woff2'), url(./files/baloo-2-latin-500-normal.woff) format('woff');
+}
+/* baloo-2-latin-600-normal */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/baloo-2-latin-600-normal.woff2) format('woff2'), url(./files/baloo-2-latin-600-normal.woff) format('woff');
+}
+/* baloo-2-latin-700-normal */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/baloo-2-latin-700-normal.woff2) format('woff2'), url(./files/baloo-2-latin-700-normal.woff) format('woff');
+}
+/* nunito-latin-400-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/nunito-latin-400-normal.woff2) format('woff2'), url(./files/nunito-latin-400-normal.woff) format('woff');
+}
+/* nunito-latin-500-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/nunito-latin-500-normal.woff2) format('woff2'), url(./files/nunito-latin-500-normal.woff) format('woff');
+}
+/* nunito-latin-600-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/nunito-latin-600-normal.woff2) format('woff2'), url(./files/nunito-latin-600-normal.woff) format('woff');
+}
+/* nunito-latin-700-normal */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/nunito-latin-700-normal.woff2) format('woff2'), url(./files/nunito-latin-700-normal.woff) format('woff');
+}
+/* outfit-latin-400-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/outfit-latin-400-normal.woff2) format('woff2'), url(./files/outfit-latin-400-normal.woff) format('woff');
+}
+/* outfit-latin-500-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/outfit-latin-500-normal.woff2) format('woff2'), url(./files/outfit-latin-500-normal.woff) format('woff');
+}
+/* outfit-latin-600-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/outfit-latin-600-normal.woff2) format('woff2'), url(./files/outfit-latin-600-normal.woff) format('woff');
+}
+/* outfit-latin-700-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/outfit-latin-700-normal.woff2) format('woff2'), url(./files/outfit-latin-700-normal.woff) format('woff');
+}
+/* inter-latin-400-normal */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/inter-latin-400-normal.woff2) format('woff2'), url(./files/inter-latin-400-normal.woff) format('woff');
+}
+/* inter-latin-500-normal */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/inter-latin-500-normal.woff2) format('woff2'), url(./files/inter-latin-500-normal.woff) format('woff');
+}
+/* inter-latin-600-normal */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/inter-latin-600-normal.woff2) format('woff2'), url(./files/inter-latin-600-normal.woff) format('woff');
+}
+/* orbitron-latin-500-normal */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/orbitron-latin-500-normal.woff2) format('woff2'), url(./files/orbitron-latin-500-normal.woff) format('woff');
+}
+/* orbitron-latin-700-normal */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/orbitron-latin-700-normal.woff2) format('woff2'), url(./files/orbitron-latin-700-normal.woff) format('woff');
+}
+/* orbitron-latin-900-normal */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url(./files/orbitron-latin-900-normal.woff2) format('woff2'), url(./files/orbitron-latin-900-normal.woff) format('woff');
+}
+/* jetbrains-mono-latin-300-normal */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(./files/jetbrains-mono-latin-300-normal.woff2) format('woff2'), url(./files/jetbrains-mono-latin-300-normal.woff) format('woff');
+}
+/* jetbrains-mono-latin-400-normal */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/jetbrains-mono-latin-400-normal.woff2) format('woff2'), url(./files/jetbrains-mono-latin-400-normal.woff) format('woff');
+}
+/* jetbrains-mono-latin-600-normal */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/jetbrains-mono-latin-600-normal.woff2) format('woff2'), url(./files/jetbrains-mono-latin-600-normal.woff) format('woff');
+}
+/* fraunces-latin-500-normal */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/fraunces-latin-500-normal.woff2) format('woff2'), url(./files/fraunces-latin-500-normal.woff) format('woff');
+}
+/* fraunces-latin-600-normal */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/fraunces-latin-600-normal.woff2) format('woff2'), url(./files/fraunces-latin-600-normal.woff) format('woff');
+}
+/* fraunces-latin-700-normal */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/fraunces-latin-700-normal.woff2) format('woff2'), url(./files/fraunces-latin-700-normal.woff) format('woff');
+}
+/* work-sans-latin-400-normal */
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/work-sans-latin-400-normal.woff2) format('woff2'), url(./files/work-sans-latin-400-normal.woff) format('woff');
+}
+/* work-sans-latin-500-normal */
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/work-sans-latin-500-normal.woff2) format('woff2'), url(./files/work-sans-latin-500-normal.woff) format('woff');
+}
+/* work-sans-latin-600-normal */
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/work-sans-latin-600-normal.woff2) format('woff2'), url(./files/work-sans-latin-600-normal.woff) format('woff');
+}
+/* space-grotesk-latin-400-normal */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/space-grotesk-latin-400-normal.woff2) format('woff2'), url(./files/space-grotesk-latin-400-normal.woff) format('woff');
+}
+/* space-grotesk-latin-500-normal */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/space-grotesk-latin-500-normal.woff2) format('woff2'), url(./files/space-grotesk-latin-500-normal.woff) format('woff');
+}
+/* space-grotesk-latin-600-normal */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/space-grotesk-latin-600-normal.woff2) format('woff2'), url(./files/space-grotesk-latin-600-normal.woff) format('woff');
+}
+/* space-grotesk-latin-700-normal */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/space-grotesk-latin-700-normal.woff2) format('woff2'), url(./files/space-grotesk-latin-700-normal.woff) format('woff');
+}
+/* ibm-plex-sans-latin-400-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/ibm-plex-sans-latin-400-normal.woff2) format('woff2'), url(./files/ibm-plex-sans-latin-400-normal.woff) format('woff');
+}
+/* ibm-plex-sans-latin-500-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/ibm-plex-sans-latin-500-normal.woff2) format('woff2'), url(./files/ibm-plex-sans-latin-500-normal.woff) format('woff');
+}
+/* ibm-plex-sans-latin-600-normal */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/ibm-plex-sans-latin-600-normal.woff2) format('woff2'), url(./files/ibm-plex-sans-latin-600-normal.woff) format('woff');
+}
+/* fredoka-latin-500-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/fredoka-latin-500-normal.woff2) format('woff2'), url(./files/fredoka-latin-500-normal.woff) format('woff');
+}
+/* fredoka-latin-600-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/fredoka-latin-600-normal.woff2) format('woff2'), url(./files/fredoka-latin-600-normal.woff) format('woff');
+}
+/* fredoka-latin-700-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/fredoka-latin-700-normal.woff2) format('woff2'), url(./files/fredoka-latin-700-normal.woff) format('woff');
+}
+/* plus-jakarta-sans-latin-400-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/plus-jakarta-sans-latin-400-normal.woff2) format('woff2'), url(./files/plus-jakarta-sans-latin-400-normal.woff) format('woff');
+}
+/* plus-jakarta-sans-latin-500-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/plus-jakarta-sans-latin-500-normal.woff2) format('woff2'), url(./files/plus-jakarta-sans-latin-500-normal.woff) format('woff');
+}
+/* plus-jakarta-sans-latin-600-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/plus-jakarta-sans-latin-600-normal.woff2) format('woff2'), url(./files/plus-jakarta-sans-latin-600-normal.woff) format('woff');
+}
+/* plus-jakarta-sans-latin-700-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/plus-jakarta-sans-latin-700-normal.woff2) format('woff2'), url(./files/plus-jakarta-sans-latin-700-normal.woff) format('woff');
+}
+/* plus-jakarta-sans-latin-500-italic */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/plus-jakarta-sans-latin-500-italic.woff2) format('woff2'), url(./files/plus-jakarta-sans-latin-500-italic.woff) format('woff');
+}
+/* monoton-latin-400-normal */
+@font-face {
+  font-family: 'Monoton';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/monoton-latin-400-normal.woff2) format('woff2'), url(./files/monoton-latin-400-normal.woff) format('woff');
+}
+/* press-start-2p-latin-400-normal */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/press-start-2p-latin-400-normal.woff2) format('woff2'), url(./files/press-start-2p-latin-400-normal.woff) format('woff');
+}
+/* vt323-latin-400-normal */
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/vt323-latin-400-normal.woff2) format('woff2'), url(./files/vt323-latin-400-normal.woff) format('woff');
+}
+/* space-mono-latin-400-normal */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/space-mono-latin-400-normal.woff2) format('woff2'), url(./files/space-mono-latin-400-normal.woff) format('woff');
+}
+/* space-mono-latin-700-normal */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/space-mono-latin-700-normal.woff2) format('woff2'), url(./files/space-mono-latin-700-normal.woff) format('woff');
+}
+/* manrope-latin-300-normal */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(./files/manrope-latin-300-normal.woff2) format('woff2'), url(./files/manrope-latin-300-normal.woff) format('woff');
+}
+/* manrope-latin-400-normal */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/manrope-latin-400-normal.woff2) format('woff2'), url(./files/manrope-latin-400-normal.woff) format('woff');
+}
+/* manrope-latin-500-normal */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/manrope-latin-500-normal.woff2) format('woff2'), url(./files/manrope-latin-500-normal.woff) format('woff');
+}
+/* manrope-latin-600-normal */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/manrope-latin-600-normal.woff2) format('woff2'), url(./files/manrope-latin-600-normal.woff) format('woff');
+}
+/* special-elite-latin-400-normal */
+@font-face {
+  font-family: 'Special Elite';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/special-elite-latin-400-normal.woff2) format('woff2'), url(./files/special-elite-latin-400-normal.woff) format('woff');
+}
+/* karla-latin-400-normal */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/karla-latin-400-normal.woff2) format('woff2'), url(./files/karla-latin-400-normal.woff) format('woff');
+}
+/* karla-latin-500-normal */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/karla-latin-500-normal.woff2) format('woff2'), url(./files/karla-latin-500-normal.woff) format('woff');
+}
+/* karla-latin-600-normal */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/karla-latin-600-normal.woff2) format('woff2'), url(./files/karla-latin-600-normal.woff) format('woff');
+}
+/* karla-latin-700-normal */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/karla-latin-700-normal.woff2) format('woff2'), url(./files/karla-latin-700-normal.woff) format('woff');
+}
+/* oswald-latin-500-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/oswald-latin-500-normal.woff2) format('woff2'), url(./files/oswald-latin-500-normal.woff) format('woff');
+}
+/* oswald-latin-600-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/oswald-latin-600-normal.woff2) format('woff2'), url(./files/oswald-latin-600-normal.woff) format('woff');
+}
+/* oswald-latin-700-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/oswald-latin-700-normal.woff2) format('woff2'), url(./files/oswald-latin-700-normal.woff) format('woff');
+}
+/* roboto-condensed-latin-400-normal */
+@font-face {
+  font-family: 'Roboto Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/roboto-condensed-latin-400-normal.woff2) format('woff2'), url(./files/roboto-condensed-latin-400-normal.woff) format('woff');
+}
+/* roboto-condensed-latin-500-normal */
+@font-face {
+  font-family: 'Roboto Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/roboto-condensed-latin-500-normal.woff2) format('woff2'), url(./files/roboto-condensed-latin-500-normal.woff) format('woff');
+}
+/* roboto-condensed-latin-600-normal */
+@font-face {
+  font-family: 'Roboto Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/roboto-condensed-latin-600-normal.woff2) format('woff2'), url(./files/roboto-condensed-latin-600-normal.woff) format('woff');
+}
+/* share-tech-mono-latin-400-normal */
+@font-face {
+  font-family: 'Share Tech Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/share-tech-mono-latin-400-normal.woff2) format('woff2'), url(./files/share-tech-mono-latin-400-normal.woff) format('woff');
+}
+/* sora-latin-300-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(./files/sora-latin-300-normal.woff2) format('woff2'), url(./files/sora-latin-300-normal.woff) format('woff');
+}
+/* sora-latin-400-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/sora-latin-400-normal.woff2) format('woff2'), url(./files/sora-latin-400-normal.woff) format('woff');
+}
+/* sora-latin-500-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/sora-latin-500-normal.woff2) format('woff2'), url(./files/sora-latin-500-normal.woff) format('woff');
+}
+/* sora-latin-600-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/sora-latin-600-normal.woff2) format('woff2'), url(./files/sora-latin-600-normal.woff) format('woff');
+}
+/* sora-latin-700-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/sora-latin-700-normal.woff2) format('woff2'), url(./files/sora-latin-700-normal.woff) format('woff');
+}
+/* monoton-latin-400-normal */
+@font-face {
+  font-family: 'Monoton';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/monoton-latin-400-normal.woff2) format('woff2'), url(./files/monoton-latin-400-normal.woff) format('woff');
+}
+/* press-start-2p-latin-400-normal */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/press-start-2p-latin-400-normal.woff2) format('woff2'), url(./files/press-start-2p-latin-400-normal.woff) format('woff');
+}
+/* vt323-latin-400-normal */
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/vt323-latin-400-normal.woff2) format('woff2'), url(./files/vt323-latin-400-normal.woff) format('woff');
+}
+/* space-mono-latin-400-normal */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/space-mono-latin-400-normal.woff2) format('woff2'), url(./files/space-mono-latin-400-normal.woff) format('woff');
+}
+/* space-mono-latin-700-normal */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/space-mono-latin-700-normal.woff2) format('woff2'), url(./files/space-mono-latin-700-normal.woff) format('woff');
+}
+/* manrope-latin-300-normal */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(./files/manrope-latin-300-normal.woff2) format('woff2'), url(./files/manrope-latin-300-normal.woff) format('woff');
+}
+/* manrope-latin-400-normal */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/manrope-latin-400-normal.woff2) format('woff2'), url(./files/manrope-latin-400-normal.woff) format('woff');
+}
+/* manrope-latin-500-normal */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/manrope-latin-500-normal.woff2) format('woff2'), url(./files/manrope-latin-500-normal.woff) format('woff');
+}
+/* manrope-latin-600-normal */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/manrope-latin-600-normal.woff2) format('woff2'), url(./files/manrope-latin-600-normal.woff) format('woff');
+}
+/* special-elite-latin-400-normal */
+@font-face {
+  font-family: 'Special Elite';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/special-elite-latin-400-normal.woff2) format('woff2'), url(./files/special-elite-latin-400-normal.woff) format('woff');
+}
+/* karla-latin-400-normal */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/karla-latin-400-normal.woff2) format('woff2'), url(./files/karla-latin-400-normal.woff) format('woff');
+}
+/* karla-latin-500-normal */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/karla-latin-500-normal.woff2) format('woff2'), url(./files/karla-latin-500-normal.woff) format('woff');
+}
+/* karla-latin-600-normal */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/karla-latin-600-normal.woff2) format('woff2'), url(./files/karla-latin-600-normal.woff) format('woff');
+}
+/* karla-latin-700-normal */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/karla-latin-700-normal.woff2) format('woff2'), url(./files/karla-latin-700-normal.woff) format('woff');
+}
+/* oswald-latin-500-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/oswald-latin-500-normal.woff2) format('woff2'), url(./files/oswald-latin-500-normal.woff) format('woff');
+}
+/* oswald-latin-600-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/oswald-latin-600-normal.woff2) format('woff2'), url(./files/oswald-latin-600-normal.woff) format('woff');
+}
+/* oswald-latin-700-normal */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/oswald-latin-700-normal.woff2) format('woff2'), url(./files/oswald-latin-700-normal.woff) format('woff');
+}
+/* roboto-condensed-latin-400-normal */
+@font-face {
+  font-family: 'Roboto Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/roboto-condensed-latin-400-normal.woff2) format('woff2'), url(./files/roboto-condensed-latin-400-normal.woff) format('woff');
+}
+/* roboto-condensed-latin-500-normal */
+@font-face {
+  font-family: 'Roboto Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/roboto-condensed-latin-500-normal.woff2) format('woff2'), url(./files/roboto-condensed-latin-500-normal.woff) format('woff');
+}
+/* roboto-condensed-latin-600-normal */
+@font-face {
+  font-family: 'Roboto Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/roboto-condensed-latin-600-normal.woff2) format('woff2'), url(./files/roboto-condensed-latin-600-normal.woff) format('woff');
+}
+/* share-tech-mono-latin-400-normal */
+@font-face {
+  font-family: 'Share Tech Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/share-tech-mono-latin-400-normal.woff2) format('woff2'), url(./files/share-tech-mono-latin-400-normal.woff) format('woff');
+}
+/* sora-latin-300-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(./files/sora-latin-300-normal.woff2) format('woff2'), url(./files/sora-latin-300-normal.woff) format('woff');
+}
+/* sora-latin-400-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/sora-latin-400-normal.woff2) format('woff2'), url(./files/sora-latin-400-normal.woff) format('woff');
+}
+/* sora-latin-500-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./files/sora-latin-500-normal.woff2) format('woff2'), url(./files/sora-latin-500-normal.woff) format('woff');
+}
+/* sora-latin-600-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./files/sora-latin-600-normal.woff2) format('woff2'), url(./files/sora-latin-600-normal.woff) format('woff');
+}
+/* sora-latin-700-normal */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/sora-latin-700-normal.woff2) format('woff2'), url(./files/sora-latin-700-normal.woff) format('woff');
+}
