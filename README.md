@@ -6,7 +6,7 @@ PlayScale is an Electron-based AI image upscaler powered by **Real-ESRGAN**. It 
 
 > **PlayScale v1.0 — Windows**
 > **Download links**
-   [Donwload PlayScale v.1.0 (Winx64)](https://mega.nz/file/LkxwzDLJ#1n3B1pnMR5C6oNlxeaJuYs3SDOPLAYaaZSqLixmAHxc)
+   [Download PlayScale v.1.0 (Winx64)](https://mega.nz/file/LkxwzDLJ#1n3B1pnMR5C6oNlxeaJuYs3SDOPLAYaaZSqLixmAHxc)
 
 
 ---
